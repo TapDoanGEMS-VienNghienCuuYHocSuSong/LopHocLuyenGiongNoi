@@ -5,6 +5,11 @@
   "lecturerName": "Cô Phương Chi",
   "zaloGroupUrl": "https://zalo.me/yhocsusong0972972817",
   "totalRegistered": 0,
+  "meet": {
+    "url": "https://meet.google.com/",
+    "scheduleNote": "Phòng Google Meet mở trao đổi trực tiếp theo lịch lớp và khung giờ sửa giọng 1-1 cùng Cô Phương Chi.",
+    "isLive": false
+  },
   "playlist": {
     "url": "https://www.youtube.com/playlist?list=PLY4_mb1r5_sg",
     "id": "PLY4_mb1r5_sg",
@@ -19,6 +24,41 @@
       "tomTat": "Phân tích cơ sở khoa học về tần số giọng trầm (80–150 Hz tăng 27% Oxytocin), giọng trung (tần số vàng tăng 35% ghi nhớ), cơ chế nơ-ron gương, chăm sóc thanh quản, thức uống an toàn cho giọng nói và thực hành đọc bài thơ Tiếng Việt (Lưu Quang Vũ).",
       "youtubeUrl": "https://www.youtube.com/watch?v=yi9oJmovi88",
       "taiLieuUrl": "https://docs.google.com/document/d/14IbaFSvnWA8vdy7kbBNN8f5ttlzPGGMhRZVGDzllzLo/edit"
+    }
+  ],
+  "practiceAssignments": [
+    {
+      "id": "BT01-B1",
+      "buoi": 1,
+      "tieuDe": "Thực hành mở khẩu hình cười & Đẩy cột hơi cơ hoành (Âm A – E)",
+      "mucTieu": "Loại bỏ thói quen nói khẩu hình ngang, ép cổ họng và nói hở răng dưới; tạo âm thanh vang, tròn và ấm.",
+      "huongDan": "Bước 1: Đứng hoặc ngồi thẳng lưng, đặt tay lên bụng cảm nhận cơ hoành phình ra khi hít sâu.\nBước 2: Nở nụ cười tươi lộ hàm răng trên, hạ hàm dưới nhẹ nhàng phát âm rõ ràng chuỗi: \"A – E – EM – ĐI XA – VỀ NHÀ – TẶNG QUÀ – CHO BÀ – VUI QUÁ\" (mỗi cụm 3 lần).\nBước 3: Nói lại đoạn giới thiệu bản thân 30 giây bằng giọng trung tần số vàng và giọng trầm ấm.",
+      "yeuCauVideo": "Quay video dọc hoặc ngang (1–2 phút), thấy rõ gương mặt, miệng và ánh mắt, âm thanh rõ không dùng mic trợ giảng.",
+      "tieuChiCham": "Khẩu hình mở rộng & cười tươi (25đ) | Hơi thở cơ hoành êm, không ép cổ (25đ) | Âm sắc tròn ấm, không chói (25đ) | Thần thái tự tin, ánh mắt sáng (25đ)",
+      "nguonTao": "Biên soạn từ Buổi 1 – Cô Phương Chi",
+      "ngayTao": "26/12/2026"
+    },
+    {
+      "id": "BT02-B1",
+      "buoi": 1,
+      "tieuDe": "Thực hành đọc diễn cảm 1 khổ thơ \"Tiếng Việt\" (Lưu Quang Vũ)",
+      "mucTieu": "Ứng dụng kỹ thuật ngắt nhịp (/ nghỉ ngắn, // nghỉ dài lấy hơi bụng), nhấn trọng âm cảm xúc và giữ khẩu hình cười xuyên suốt câu thơ.",
+      "huongDan": "Bước 1: Uống một ngụm nước lọc ấm, xoa ấm vùng cổ – thanh quản và gửi lời biết ơn trước khi đọc.\nBước 2: Chọn 1 khổ thơ (4 dòng) trong bài \"Tiếng Việt\" của Lưu Quang Vũ.\nBước 3: Đọc chậm rãi, ngưng nhẹ để cười và lấy hơi bụng giữa các câu, không đọc vội hay kéo ngân quá dài như ngâm thơ.",
+      "yeuCauVideo": "Quay video (1–3 phút) đặt camera ngang tầm mắt, thấy rõ khẩu hình miệng và cử chỉ tự nhiên, chia ánh mắt 3 vùng Trái – Giữa – Phải (mỗi vùng 3–5 giây).",
+      "tieuChiCham": "Ngắt nhịp & Lấy hơi bụng đúng chỗ (25đ) | Khẩu hình cười, không hở răng dưới (25đ) | Ngữ điệu truyền cảm, có điểm nhấn (25đ) | Ánh mắt 3 vùng & thần thái (25đ)",
+      "nguonTao": "Biên soạn từ Buổi 1 – Cô Phương Chi",
+      "ngayTao": "26/12/2026"
+    },
+    {
+      "id": "BT03-B1",
+      "buoi": 1,
+      "tieuDe": "Ứng dụng quy trình \"Ngưng – Hít Thở – Nụ Cười\" chế tác Ái Ngữ",
+      "mucTieu": "Kích hoạt cơ chế nơ-ron gương tích cực, làm dịu cảm xúc bản năng và chuyển hóa giọng cao chói thành giọng trầm ấm (80–150 Hz).",
+      "huongDan": "Bước 1: Chọn 1 tình huống giao tiếp thực tế với con cái, gia đình hoặc khách hàng thường khiến bạn dễ nói vội/cao giọng.\nBước 2: Diễn lại cách nói cũ (5–10 giây), sau đó thực hành NGƯNG 3 giây – HÍT THỞ SÂU – NỞ NỤ CƯỜI rồi nói lại câu đó bằng giọng trầm ấm, vỗ về.\nBước 3: Chia sẻ cảm nhận ngắn 20 giây về sự thay đổi của chính mình.",
+      "yeuCauVideo": "Quay video (1–2 phút) thể hiện rõ sự tương phản giữa giọng vội/cao chói và giọng trầm ấm sau khi áp dụng quy trình Ngưng – Hít thở – Cười.",
+      "tieuChiCham": "Thể hiện rõ bước Ngưng & Hít thở (25đ) | Chuyển đổi sang giọng trầm ấm tự nhiên (25đ) | Nụ cười và biểu cảm dịu dàng (25đ) | Thông điệp chân thật, truyền cảm (25đ)",
+      "nguonTao": "Biên soạn từ Buổi 1 – Cô Phương Chi",
+      "ngayTao": "26/12/2026"
     }
   ],
   "resources": [
@@ -117,16 +157,16 @@
       "answer": "Để xem lại toàn bộ video bài giảng Lớp Học Luyện Giọng Nói được tự động cập nhật từ Danh sách phát YouTube, anh/chị vui lòng nhấn Đăng nhập Cổng Học viên bằng Mã học viên (hoặc Mã Đại sứ/Sứ giả) + Số điện thoại + Họ và tên."
     },
     {
+      "keywords": "bài tập,thực hành,nộp video,quay video,chấm bài",
+      "answer": "Sau khi đăng nhập Cổng Học viên, anh/chị mở mục Bài Tập Thực Hành & Nộp Video để xem hướng dẫn chi tiết từng bài, quay trực tiếp hoặc tải tệp video/dán link nộp cho Cô Phương Chi chấm điểm và nhận xét."
+    },
+    {
+      "keywords": "meet,google meet,nhắn tin,chat,trao đổi,gặp cô",
+      "answer": "Anh/chị vào mục Google Meet & Nhắn Tin trong Cổng Học viên để nhấn tham gia phòng Google Meet trực tiếp hoặc nhắn tin trao đổi 2 chiều với Giảng viên."
+    },
+    {
       "keywords": "nước,uống,cà phê,sữa,đờm,khàn,thanh quản",
       "answer": "Thức uống tốt nhất cho giọng nói là nước lọc ấm. Nên hạn chế cà phê (gây mất nước làm khô dây thanh), nước đá lạnh (co thắt cơ họng đột ngột) và sữa/đồ ngọt béo (dễ tạo đờm bám dây thanh) trước khi nói."
-    },
-    {
-      "keywords": "khẩu hình,cười,hơi thở,cơ hoành,giọng trầm,tần số",
-      "answer": "Nguyên tắc cốt lõi là mở khẩu hình linh hoạt kèm nụ cười tươi, đẩy cột hơi từ cơ hoành thay vì ép giọng ở cổ họng. Giọng trầm (80–150 Hz) giúp tăng kết nối cảm xúc, còn giọng trung là tần số vàng giúp tăng khả năng ghi nhớ."
-    },
-    {
-      "keywords": "zalo,nhóm,hỗ trợ,đăng ký",
-      "answer": "Sau khi hoàn tất đăng ký, anh/chị nhấn nút Tham gia nhóm Zalo lớp ngay trên thông báo xác nhận để nhận lịch học và hướng dẫn thực hành hằng ngày cùng lớp."
     }
   ]
 }

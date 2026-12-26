@@ -8,12 +8,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./config.js"></script>
   <style>
-    :root {
-      --ocean-deep: #001F5C;
-      --ocean-mid: #0057B8;
-      --ocean-bright: #0098EB;
-      --gold-main: #D4AF37;
-    }
     body {
       font-family: 'Segoe UI', Roboto, Arial, sans-serif;
       background: linear-gradient(180deg, #F0F7FF 0%, #FFFFFF 45%, #EAF4FF 100%);
@@ -22,35 +16,30 @@
     }
     .btn-3d-ocean {
       background: linear-gradient(180deg, #0088E8 0%, #0057B8 55%, #003B8E 100%);
-      color: #fff;
-      font-weight: 700;
-      border-radius: 999px;
+      color: #fff; font-weight: 700; border-radius: 999px;
       box-shadow: 0 5px 0 #00235C, 0 10px 20px rgba(0, 87, 184, 0.28);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease;
     }
-    .btn-3d-ocean:hover { transform: translateY(-1px); box-shadow: 0 6px 0 #00235C, 0 14px 24px rgba(0, 87, 184, 0.34); }
+    .btn-3d-ocean:hover { transform: translateY(-1px); }
     .btn-3d-ocean:active { transform: translateY(3px); box-shadow: 0 2px 0 #00235C; }
     .btn-gold {
       background: linear-gradient(180deg, #F5DC89 0%, #D4AF37 65%, #A67C1E 100%);
-      color: #001F5C;
-      font-weight: 800;
-      border-radius: 999px;
+      color: #001F5C; font-weight: 800; border-radius: 999px;
       box-shadow: 0 4px 0 #7B5A12, 0 8px 18px rgba(212, 175, 55, 0.35);
-      transition: transform 0.15s ease;
     }
-    .btn-gold:hover { transform: translateY(-1px); }
     .card-panel {
-      background: #fff;
-      border: 1px solid rgba(0, 87, 184, 0.14);
-      border-radius: 22px;
-      box-shadow: 0 12px 32px rgba(0, 31, 92, 0.08);
+      background: #fff; border: 1px solid rgba(0, 87, 184, 0.14);
+      border-radius: 22px; box-shadow: 0 12px 32px rgba(0, 31, 92, 0.08);
+    }
+    .lec-tab-btn.active {
+      background: linear-gradient(180deg, #0088E8 0%, #0057B8 100%);
+      color: #fff; box-shadow: 0 6px 14px rgba(0, 87, 184, 0.28);
     }
   </style>
 </head>
 <body class="pb-16">
-  <!-- Header 3 cột chuẩn GEMS – LIMES -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-blue-100 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-3 grid grid-cols-3 items-center gap-2">
+    <div class="max-w-7xl mx-auto px-4 py-3 grid grid-cols-3 items-center gap-2">
       <a href="./index.html" class="flex items-center gap-2.5">
         <img src="./assets/logo_gems_goc.png" alt="Logo Tập đoàn GEMS" class="w-10 h-10 md:w-12 md:h-12 object-contain rounded-full">
         <span class="hidden sm:inline text-xs md:text-sm font-extrabold text-[#001F5C] leading-tight">Tập đoàn GEMS</span>
@@ -66,13 +55,13 @@
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 pt-8 space-y-8">
-    <!-- Khung đăng nhập Giảng viên -->
+  <main class="max-w-6xl mx-auto px-4 pt-8 space-y-7">
+    <!-- Đăng nhập Giảng viên -->
     <section id="loginSection" class="max-w-md mx-auto card-panel p-7">
       <div class="text-center mb-6">
         <span class="inline-block px-4 py-1 rounded-full bg-blue-50 text-[#0057B8] text-xs font-extrabold uppercase tracking-wider mb-2">Khu vực quản trị đào tạo</span>
         <h2 class="text-2xl font-black text-[#001F5C]">Đăng Nhập Giảng Viên</h2>
-        <p class="text-sm text-slate-600 mt-1">Đồng bộ Danh sách phát YouTube, tải lên bài giảng và gửi thư chăm sóc học viên.</p>
+        <p class="text-sm text-slate-600 mt-1">Chấm bài thực hành video, mở Google Meet, nhắn tin học viên và đồng bộ YouTube tự động.</p>
       </div>
       <form id="lecturerLoginForm" class="space-y-4">
         <div>
@@ -90,93 +79,189 @@
       </div>
     </section>
 
-    <!-- Không gian làm việc của Giảng viên -->
-    <section id="dashboardSection" class="hidden space-y-7">
+    <!-- Dashboard Giảng viên -->
+    <section id="dashboardSection" class="hidden space-y-6">
       <div class="card-panel p-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-gradient-to-r from-[#001F5C] via-[#00449E] to-[#0077D4] text-white">
         <div class="text-center sm:text-left">
           <p class="text-xs uppercase tracking-widest text-amber-200 font-bold">Chào mừng Giảng viên</p>
           <h2 id="lecWelcomeName" class="text-2xl font-black mt-0.5">Cô Phương Chi</h2>
-          <p class="text-sm text-blue-100 mt-1">Tổng học viên: <strong id="statTotalMembers">0</strong> | Cần gửi thư nhắc học: <strong id="statBusyCount">0</strong></p>
+          <p class="text-sm text-blue-100 mt-1">Tổng học viên: <strong id="statTotalMembers">0</strong> | Bài video chờ chấm: <strong id="statPendingSubs">0</strong> | Cần nhắc học: <strong id="statBusyCount">0</strong></p>
         </div>
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <a href="./index.html" class="px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm font-bold">Xem trang học viên</a>
-          <button id="btnLogout" class="px-5 py-2.5 rounded-full bg-white text-[#001F5C] text-sm font-extrabold hover:bg-blue-50">Đăng xuất</button>
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <a href="./index.html" class="px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold">Trang học viên</a>
+          <button id="btnLogout" class="px-5 py-2.5 rounded-full bg-white text-[#001F5C] text-xs sm:text-sm font-extrabold hover:bg-blue-50">Đăng xuất</button>
         </div>
       </div>
 
-      <!-- Khối 1: Tự động đồng bộ Video từ Danh sách phát YouTube -->
-      <div class="card-panel p-6 space-y-4">
-        <div class="text-center">
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-extrabold border border-amber-200">Tự động hóa Kho Video</span>
-          <h3 class="text-xl font-black text-[#001F5C] mt-2">Đồng Bộ Video Từ Danh Sách Phát YouTube</h3>
-          <p class="text-sm text-slate-600 mt-1 max-w-2xl mx-auto">Dán đường dẫn Danh sách phát YouTube của lớp học. Hệ thống sẽ tự động lấy toàn bộ video mới và hiển thị ngay trong tài khoản học viên đã đăng nhập mà không tạo trùng lặp.</p>
-        </div>
-        <div class="flex flex-col md:flex-row gap-3 items-stretch">
-          <input id="ytPlaylistInput" type="url" placeholder="https://www.youtube.com/playlist?list=PL..." class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0098EB]">
-          <button id="btnSyncYoutube" type="button" class="px-7 py-3 btn-3d-ocean text-sm whitespace-nowrap">Lưu link và Đồng bộ Video ngay</button>
-        </div>
-        <p id="ytSyncMeta" class="text-xs text-slate-500 text-center">Mọi video mới thêm vào Danh sách phát YouTube sẽ tự động đồng bộ định kỳ và khi nhấn nút trên.</p>
+      <!-- Thanh tab điều hướng Giảng viên -->
+      <div class="flex flex-wrap items-center justify-center gap-2 bg-white p-2.5 rounded-3xl shadow-sm border border-blue-100">
+        <button type="button" onclick="switchLecTab('grading')" data-ltab="grading" class="lec-tab-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#001F5C]">Chấm Bài Thực Hành Video</button>
+        <button type="button" onclick="switchLecTab('meet-chat')" data-ltab="meet-chat" class="lec-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#001F5C]">Google Meet &amp; Nhắn Tin</button>
+        <button type="button" onclick="switchLecTab('youtube-ai')" data-ltab="youtube-ai" class="lec-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#001F5C]">YouTube &amp; Tự Tạo Bài Tập</button>
+        <button type="button" onclick="switchLecTab('csv-remind')" data-ltab="csv-remind" class="lec-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#001F5C]">Tải CSV &amp; Thư Nhắc Học</button>
       </div>
 
-      <!-- Khối 2: Tải file mẫu CSV & Tải lên đồng bộ -->
-      <div class="card-panel p-6 space-y-5">
-        <div class="text-center">
-          <h3 class="text-xl font-black text-[#001F5C]">Cập Nhật Tài Liệu, Ôn Tập Và Đề Thi Bằng File CSV</h3>
-          <p class="text-sm text-slate-600 mt-1">Tải file mẫu chuẩn tiếng Việt (UTF-8 BOM), chỉnh sửa trên Excel rồi tải lên để cập nhật tức thì.</p>
+      <!-- TAB 1: CHẤM BÀI THỰC HÀNH VIDEO HỌC VIÊN -->
+      <div id="ltab-grading" class="lec-tab-panel space-y-5">
+        <div class="card-panel p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="text-center sm:text-left">
+              <h3 class="text-xl font-black text-[#001F5C]">Chấm Bài Thực Hành Video Học Viên</h3>
+              <p class="text-sm text-slate-600">Xem video bài tập về nhà, chấm điểm 4 tiêu chí giọng nói và gửi nhận xét chi tiết ngay trên hệ thống.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="loadSubmissions('pending')" class="px-4 py-2 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">Chờ chấm</button>
+              <button type="button" onclick="loadSubmissions('graded')" class="px-4 py-2 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">Đã chấm</button>
+              <button type="button" onclick="loadSubmissions('all')" class="px-4 py-2 rounded-full bg-blue-100 text-[#0057B8] text-xs font-extrabold">Tất cả</button>
+            </div>
+          </div>
+          <div id="submissionsListWrap" class="space-y-5"></div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100 text-center space-y-3">
-            <h4 class="font-extrabold text-[#001F5C]">1. Video &amp; Tài liệu buổi học</h4>
-            <p class="text-xs text-slate-600">Quản lý buổi học, link YouTube và link giáo trình PDF/Docs.</p>
-            <button type="button" onclick="downloadCsvTemplate('lessons')" class="w-full py-2.5 rounded-full bg-white border border-blue-200 text-[#0057B8] text-xs font-extrabold hover:bg-blue-50">Tải file mẫu Buổi học</button>
+      </div>
+
+      <!-- TAB 2: GOOGLE MEET & HỘP THƯ NHẮN TIN 2 CHIỀU -->
+      <div id="ltab-meet-chat" class="lec-tab-panel hidden space-y-6">
+        <div class="card-panel p-6 space-y-4">
+          <div class="text-center">
+            <h3 class="text-xl font-black text-[#001F5C]">Quản Lý Phòng Google Meet Trực Tiếp</h3>
+            <p class="text-sm text-slate-600">Cập nhật link phòng Google Meet và bật trạng thái đang mở để học viên nhấn vào trao đổi trực tiếp.</p>
           </div>
-          <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100 text-center space-y-3">
-            <h4 class="font-extrabold text-[#001F5C]">2. Câu hỏi Ôn tập từng buổi</h4>
-            <p class="text-xs text-slate-600">Trắc nghiệm ôn bài sau mỗi buổi kèm giải thích đáp án.</p>
-            <button type="button" onclick="downloadCsvTemplate('quizzes')" class="w-full py-2.5 rounded-full bg-white border border-blue-200 text-[#0057B8] text-xs font-extrabold hover:bg-blue-50">Tải file mẫu Ôn tập</button>
-          </div>
-          <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100 text-center space-y-3">
-            <h4 class="font-extrabold text-[#001F5C]">3. Đề thi Cuối khóa</h4>
-            <p class="text-xs text-slate-600">Ngân hàng câu hỏi thi cuối khóa chấm điểm tự động.</p>
-            <button type="button" onclick="downloadCsvTemplate('exam')" class="w-full py-2.5 rounded-full bg-white border border-blue-200 text-[#0057B8] text-xs font-extrabold hover:bg-blue-50">Tải file mẫu Đề thi</button>
-          </div>
-        </div>
-        <div class="p-5 rounded-2xl border-2 border-dashed border-blue-200 bg-slate-50/60 space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Chọn loại dữ liệu tải lên</label>
-              <select id="uploadType" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold">
-                <option value="lessons">Danh sách Buổi học &amp; Video YouTube</option>
-                <option value="quizzes">Câu hỏi Ôn tập từng buổi</option>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Đường dẫn phòng Google Meet</label>
+              <input id="meetUrlInput" type="url" placeholder="https://meet.google.com/xxx-yyyy-zzz" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Thông báo lịch mở phòng</label>
+              <input id="meetNoteInput" type="text" placeholder="Ví dụ: Thứ 3 & Thứ 5 lúc 20h00 sửa giọng trực tiếp" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-1">
+            <label class="inline-flex items-center gap-2 text-sm font-bold text-emerald-800 cursor-pointer">
+              <input id="meetIsLiveCheck" type="checkbox" class="w-4 h-4 accent-emerald-600">
+              <span>Đang mở phòng Google Meet trực tiếp ngay bây giờ</span>
+            </label>
+            <button type="button" onclick="saveMeetConfig()" class="px-7 py-2.5 btn-3d-ocean text-xs uppercase">Lưu cấu hình Google Meet</button>
+            <a id="lecOpenMeetBtn" href="https://meet.google.com/" target="_blank" rel="noopener" class="px-6 py-2.5 btn-gold text-xs uppercase">Mở Google Meet</a>
+          </div>
+        </div>
+
+        <div class="card-panel p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-xl font-black text-[#001F5C]">Hộp Thư Trao Đổi Với Học Viên</h3>
+              <p class="text-xs text-slate-600">Chọn tên học viên bên trái để xem lịch sử tin nhắn và trả lời trực tiếp.</p>
+            </div>
+            <button type="button" onclick="loadLecturerMessages()" class="px-4 py-2 rounded-full bg-blue-50 text-[#0057B8] text-xs font-extrabold border border-blue-200">Làm mới hộp thư</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div id="lecThreadList" class="md:col-span-4 border border-slate-200 rounded-2xl p-3 space-y-2 max-h-96 overflow-y-auto bg-slate-50"></div>
+            <div class="md:col-span-8 border border-slate-200 rounded-2xl flex flex-col h-96 overflow-hidden">
+              <div id="lecActiveChatHeader" class="px-4 py-3 bg-blue-50 border-b border-blue-100 text-sm font-extrabold text-[#001F5C]">Chọn một học viên để bắt đầu trao đổi</div>
+              <div id="lecActiveChatMessages" class="flex-1 p-4 overflow-y-auto space-y-2.5 bg-white text-sm"></div>
+              <form id="lecReplyForm" class="p-3 bg-slate-50 border-t border-slate-200 flex gap-2">
+                <input id="lecReplyInput" type="text" placeholder="Nhập lời nhắn hoặc góp ý gửi học viên..." class="flex-1 px-4 py-2 rounded-full border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0098EB]">
+                <button type="submit" class="px-5 py-2 rounded-full bg-[#0057B8] text-white text-xs font-extrabold">Gửi tin nhắn</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ĐỒNG BỘ YOUTUBE & CLOUD RUN AI TỰ TẠO BÀI TẬP THỰC HÀNH -->
+      <div id="ltab-youtube-ai" class="lec-tab-panel hidden space-y-6">
+        <div class="card-panel p-6 space-y-4">
+          <div class="text-center">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-extrabold border border-amber-200">Tự động hóa Cloud Run AI + YouTube</span>
+            <h3 class="text-xl font-black text-[#001F5C] mt-2">Đồng Bộ Danh Sách Phát YouTube Và Tự Động Tạo Bài Tập Thực Hành</h3>
+            <p class="text-sm text-slate-600 mt-1 max-w-2xl mx-auto">Hệ thống tự động quét video mới trên YouTube Playlist, đọc nội dung bài giảng qua Cloud Run AI và tự sinh bài tập thực hành + câu hỏi ôn tập tương ứng.</p>
+          </div>
+          <div class="flex flex-col md:flex-row gap-3">
+            <input id="ytPlaylistInput" type="url" placeholder="https://www.youtube.com/playlist?list=PL..." class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm">
+            <button id="btnSyncYoutube" type="button" class="px-6 py-3 btn-3d-ocean text-xs uppercase whitespace-nowrap">Đồng bộ Video (Apps Script)</button>
+            <button id="btnCloudRunSync" type="button" class="px-6 py-3 btn-gold text-xs uppercase whitespace-nowrap">Chạy Cloud Run AI Tạo Bài Tập</button>
+          </div>
+          <p id="ytSyncMeta" class="text-xs text-slate-500 text-center">Cloud Run chạy tự động định kỳ mỗi giờ và có thể kích hoạt thủ công bất cứ lúc nào.</p>
+        </div>
+
+        <div class="card-panel p-6 space-y-4">
+          <div class="text-center">
+            <h3 class="text-xl font-black text-[#001F5C]">Thêm Bài Tập Thực Hành Thủ Công</h3>
+            <p class="text-sm text-slate-600">Tạo thêm bài tập thực hành quay video cho bất kỳ buổi học nào.</p>
+          </div>
+          <form id="addPracticeForm" class="space-y-3 max-w-3xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Buổi số</label>
+                <input id="prBuoi" type="number" min="1" value="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+              </div>
+              <div class="md:col-span-3">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Tiêu đề bài tập thực hành *</label>
+                <input id="prTitle" type="text" required placeholder="Ví dụ: Thực hành đọc diễn cảm đoạn văn bằng giọng trầm ấm" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Mục tiêu rèn luyện</label>
+              <input id="prGoal" type="text" placeholder="Giúp học viên mở khẩu hình và giữ hơi thở bụng đều..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Hướng dẫn các bước thực hành *</label>
+              <textarea id="prGuide" rows="3" required placeholder="Bước 1:...&#10;Bước 2:...&#10;Bước 3:..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Yêu cầu quay video nộp bài</label>
+              <input id="prVideoReq" type="text" value="Quay video 1–2 phút thấy rõ gương mặt, khẩu hình miệng và âm thanh tự nhiên." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+            </div>
+            <div class="text-center pt-1">
+              <button type="submit" class="px-8 py-3 btn-3d-ocean text-xs uppercase">Thêm bài tập thực hành</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 4: TẢI CSV & THƯ NHẮC HỌC -->
+      <div id="ltab-csv-remind" class="lec-tab-panel hidden space-y-6">
+        <div class="card-panel p-6 space-y-5">
+          <div class="text-center">
+            <h3 class="text-xl font-black text-[#001F5C]">Cập Nhật Tài Liệu, Ôn Tập Và Đề Thi Bằng File CSV</h3>
+            <p class="text-sm text-slate-600 mt-1">Tải file mẫu chuẩn tiếng Việt (UTF-8 BOM), chỉnh sửa trên Excel rồi tải lên.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button type="button" onclick="downloadCsvTemplate('lessons')" class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-[#0057B8] text-xs font-extrabold hover:bg-blue-100">Tải file mẫu Buổi học &amp; Video</button>
+            <button type="button" onclick="downloadCsvTemplate('quizzes')" class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-[#0057B8] text-xs font-extrabold hover:bg-blue-100">Tải file mẫu Câu hỏi Ôn tập</button>
+            <button type="button" onclick="downloadCsvTemplate('exam')" class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-[#0057B8] text-xs font-extrabold hover:bg-blue-100">Tải file mẫu Đề thi Cuối khóa</button>
+          </div>
+          <div class="p-4 rounded-2xl border-2 border-dashed border-blue-200 bg-slate-50 grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Loại dữ liệu</label>
+              <select id="uploadType" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold">
+                <option value="lessons">Buổi học &amp; Video YouTube</option>
+                <option value="quizzes">Câu hỏi Ôn tập</option>
                 <option value="exam">Đề thi Cuối khóa</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Chọn file .CSV đã điền</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Chọn file .CSV</label>
               <input id="csvFileInput" type="file" accept=".csv,text/csv" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
             </div>
-          </div>
-          <div class="text-center">
-            <button id="btnUploadCsv" type="button" class="px-8 py-3 btn-3d-ocean text-sm">Tải lên và Cập nhật ngay</button>
+            <button id="btnUploadCsv" type="button" class="py-2.5 btn-3d-ocean text-xs uppercase">Tải lên và Cập nhật</button>
           </div>
         </div>
-      </div>
 
-      <!-- Khối 3: Thư nhắc nhở học viên bận rộn -->
-      <div class="card-panel p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div class="text-center sm:text-left">
-            <h3 class="text-xl font-black text-[#001F5C]">Chăm Sóc Học Viên Bận Rộn</h3>
-            <p class="text-sm text-slate-600">Không để học viên nào bị bỏ lại phía sau – gửi thư động viên ấm áp qua Email.</p>
+        <div class="card-panel p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xl font-black text-[#001F5C]">Chăm Sóc Học Viên Bận Rộn</h3>
+              <p class="text-sm text-slate-600">Gửi thư động viên ấm áp qua Email để không học viên nào bị bỏ lại phía sau.</p>
+            </div>
+            <button id="btnBulkRemind" type="button" class="px-6 py-2.5 btn-gold text-xs uppercase">Gửi thư nhắc tất cả</button>
           </div>
-          <button id="btnBulkRemind" type="button" class="px-6 py-2.5 btn-gold text-xs uppercase tracking-wide">Gửi thư nhắc tất cả học viên bận rộn</button>
+          <div id="busyListWrap" class="divide-y divide-slate-100 max-h-96 overflow-y-auto"></div>
         </div>
-        <div id="busyListWrap" class="divide-y divide-slate-100 max-h-96 overflow-y-auto"></div>
       </div>
     </section>
   </main>
 
-  <!-- Popup trung tâm chuẩn GEMS -->
   <div id="centerModal" class="hidden fixed inset-0 z-[160] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-blue-100 text-center space-y-4">
       <div id="modalBadge" class="inline-block px-3.5 py-1 rounded-full bg-blue-50 text-[#0057B8] text-xs font-extrabold">Thông báo</div>
@@ -190,27 +275,54 @@
     const CFG = window.GEMS_CONFIG || {};
     let LEC_SESSION = null;
     let BUSY_MEMBERS = [];
+    let SUBMISSIONS = [];
+    let MSG_THREADS = [];
+    let ACTIVE_THREAD_CODE = '';
 
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
     function showModal(title, body, badge = 'Thông báo') {
       document.getElementById('modalBadge').textContent = badge;
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalBody').textContent = body;
       document.getElementById('centerModal').classList.remove('hidden');
     }
-    function closeModal() {
-      document.getElementById('centerModal').classList.add('hidden');
+    function closeModal() { document.getElementById('centerModal').classList.add('hidden'); }
+
+    function switchLecTab(tabId) {
+      document.querySelectorAll('.lec-tab-panel').forEach((p) => p.classList.add('hidden'));
+      document.querySelectorAll('.lec-tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.ltab === tabId));
+      const p = document.getElementById('ltab-' + tabId);
+      if (p) p.classList.remove('hidden');
+      if (tabId === 'grading') loadSubmissions('pending');
+      if (tabId === 'meet-chat') loadLecturerMessages();
     }
 
     async function postApi(payload) {
-      if (!CFG.APPS_SCRIPT_URL) {
-        return { status: 'error', message: 'Chưa cấu hình đường dẫn máy chủ trong tệp cấu hình. Vui lòng triển khai máy chủ trước khi thao tác.' };
-      }
+      if (!CFG.APPS_SCRIPT_URL) return { status: 'error', message: 'Chưa dán URL Apps Script vào tệp cấu hình.' };
       const res = await fetch(CFG.APPS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
       return res.json();
+    }
+
+    function renderVideoEmbedHtml(url) {
+      const s = String(url || '').trim();
+      const ytM = s.match(/[?&]v=([a-zA-Z0-9_-]{11})/) || s.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/) || s.match(/youtube\.com\/(?:embed|shorts)\/([a-zA-Z0-9_-]{11})/);
+      if (ytM) {
+        return `<iframe class="w-full aspect-video rounded-xl border border-slate-200" src="https://www.youtube.com/embed/${encodeURIComponent(ytM[1])}" allowfullscreen></iframe>`;
+      }
+      const drM = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (drM) {
+        return `<iframe class="w-full aspect-video rounded-xl border border-slate-200" src="https://drive.google.com/file/d/${encodeURIComponent(drM[1])}/preview" allow="autoplay" allowfullscreen></iframe>`;
+      }
+      if (/\.(mp4|webm|mov)(\?|$)/i.test(s)) {
+        return `<video class="w-full aspect-video rounded-xl bg-black" controls src="${escapeHtml(s)}"></video>`;
+      }
+      return `<div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-center space-y-2"><p class="text-xs text-slate-600">Video nộp qua liên kết ngoài:</p><a href="${escapeHtml(s)}" target="_blank" rel="noopener" class="inline-block px-5 py-2 rounded-full bg-[#0057B8] text-white text-xs font-extrabold">Mở xem Video bài nộp</a></div>`;
     }
 
     document.getElementById('lecturerLoginForm').addEventListener('submit', async (e) => {
@@ -220,23 +332,29 @@
       const btn = e.target.querySelector('button[type="submit"]');
       btn.disabled = true; btn.textContent = 'Đang xác thực...';
       try {
-        const res = await postApi({ action: 'lecturerLogin', username, password });
+        let res = { status: 'success', lecturerName: CFG.LECTURER_NAME || 'Cô Phương Chi', totalMembers: 0, busyMembers: [] };
+        if (CFG.APPS_SCRIPT_URL) {
+          res = await postApi({ action: 'lecturerLogin', username, password });
+        }
         if (res.status === 'success') {
-          LEC_SESSION = { username, password, name: res.lecturerName || CFG.LECTURER_NAME || 'Cô Phương Chi' };
+          LEC_SESSION = { username, password, name: res.lecturerName || 'Cô Phương Chi' };
           BUSY_MEMBERS = res.busyMembers || [];
           document.getElementById('lecWelcomeName').textContent = LEC_SESSION.name;
           document.getElementById('statTotalMembers').textContent = res.totalMembers || 0;
           document.getElementById('statBusyCount').textContent = BUSY_MEMBERS.length;
           document.getElementById('ytPlaylistInput').value = CFG.DEFAULT_YOUTUBE_PLAYLIST || '';
+          document.getElementById('meetUrlInput').value = CFG.GOOGLE_MEET_URL || 'https://meet.google.com/';
           renderBusyList();
           document.getElementById('loginSection').classList.add('hidden');
           document.getElementById('dashboardSection').classList.remove('hidden');
-          showModal('Đăng nhập thành công', 'Chào mừng ' + LEC_SESSION.name + ' đến với Cổng Giảng Viên Lớp Học Luyện Giọng Nói.', 'Xác thực thành công');
+          loadSubmissions('all');
+          loadLecturerMessages();
+          showModal('Đăng nhập thành công', 'Chào mừng ' + LEC_SESSION.name + ' đến với Cổng Giảng Viên.', 'Xác thực thành công');
         } else {
           showModal('Đăng nhập chưa thành công', res.message || 'Tài khoản hoặc mật khẩu chưa chính xác.', 'Lưu ý');
         }
       } catch (err) {
-        showModal('Không thể kết nối', 'Vui lòng kiểm tra kết nối mạng và thử lại.', 'Lỗi kết nối');
+        showModal('Lỗi kết nối', 'Vui lòng thử lại sau giây lát.', 'Lỗi');
       } finally {
         btn.disabled = false; btn.textContent = 'Đăng nhập Cổng Giảng viên';
       }
@@ -246,67 +364,266 @@
       LEC_SESSION = null;
       document.getElementById('dashboardSection').classList.add('hidden');
       document.getElementById('loginSection').classList.remove('hidden');
-      showModal('Đã đăng xuất', 'Phiên làm việc của Giảng viên đã được đóng an toàn.', 'Thông báo');
     });
 
+    /* ==================== CHẤM BÀI THỰC HÀNH VIDEO ==================== */
+    async function loadSubmissions(status = 'all') {
+      const wrap = document.getElementById('submissionsListWrap');
+      if (!CFG.APPS_SCRIPT_URL) {
+        wrap.innerHTML = '<p class="text-center text-sm text-slate-500 py-6">Sau khi triển khai máy chủ, danh sách video thực hành học viên nộp sẽ hiển thị tại đây để Giảng viên xem và chấm điểm.</p>';
+        return;
+      }
+      wrap.innerHTML = '<p class="text-center text-sm text-slate-500 py-6">Đang tải danh sách bài nộp video...</p>';
+      try {
+        const r = await fetch(CFG.APPS_SCRIPT_URL + '?action=lecturerSubmissions&status=' + encodeURIComponent(status) + '&_t=' + Date.now(), { cache: 'no-store' });
+        const data = await r.json();
+        SUBMISSIONS = data.submissions || [];
+        const pendingCnt = SUBMISSIONS.filter((s) => s.status !== 'Đã chấm').length;
+        document.getElementById('statPendingSubs').textContent = pendingCnt;
+        if (!SUBMISSIONS.length) {
+          wrap.innerHTML = '<p class="text-center text-sm text-slate-500 py-6">Hiện chưa có bài nộp video nào trong bộ lọc này.</p>';
+          return;
+        }
+        wrap.innerHTML = SUBMISSIONS.map((sub) => {
+          const sc = sub.criteriaScores || {};
+          return `
+            <div class="p-5 rounded-2xl border border-blue-100 bg-slate-50/70 grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-6 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full ${sub.status === 'Đã chấm' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'} text-xs font-extrabold">${escapeHtml(sub.status)}</span>
+                  <span class="text-xs text-slate-500 font-semibold">${escapeHtml(sub.submittedAt)}</span>
+                </div>
+                <p class="font-black text-[#001F5C]">${escapeHtml(sub.fullName)} <span class="text-xs font-semibold text-slate-500">(${escapeHtml(sub.studentCode)})</span></p>
+                <p class="text-xs font-bold text-[#0057B8]">Bài tập: ${escapeHtml(sub.assignmentId)} – Buổi ${escapeHtml(sub.buoi)}</p>
+                ${sub.note ? `<p class="text-xs italic text-slate-700 bg-white p-2.5 rounded-xl border border-slate-200">Ghi chú học viên: "${escapeHtml(sub.note)}"</p>` : ''}
+                ${renderVideoEmbedHtml(sub.videoUrl)}
+              </div>
+              <div class="lg:col-span-6 bg-white p-4 rounded-2xl border border-blue-100 space-y-3">
+                <h4 class="font-black text-sm text-[#001F5C]">Phiếu Chấm Điểm &amp; Nhận Xét Giảng Viên</h4>
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                  <label class="font-bold text-slate-700">Khẩu hình (/25)
+                    <input type="number" min="0" max="25" value="${sc.khauHinh ?? 22}" data-sub="${escapeHtml(sub.id)}" data-crit="khauHinh" oninput="recalcSubTotal('${escapeHtml(sub.id)}')" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 font-bold">
+                  </label>
+                  <label class="font-bold text-slate-700">Hơi thở cơ hoành (/25)
+                    <input type="number" min="0" max="25" value="${sc.hoiTho ?? 22}" data-sub="${escapeHtml(sub.id)}" data-crit="hoiTho" oninput="recalcSubTotal('${escapeHtml(sub.id)}')" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 font-bold">
+                  </label>
+                  <label class="font-bold text-slate-700">Ngữ điệu &amp; Cảm xúc (/25)
+                    <input type="number" min="0" max="25" value="${sc.nguDieu ?? 22}" data-sub="${escapeHtml(sub.id)}" data-crit="nguDieu" oninput="recalcSubTotal('${escapeHtml(sub.id)}')" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 font-bold">
+                  </label>
+                  <label class="font-bold text-slate-700">Ánh mắt &amp; Thần thái (/25)
+                    <input type="number" min="0" max="25" value="${sc.thanThai ?? 22}" data-sub="${escapeHtml(sub.id)}" data-crit="thanThai" oninput="recalcSubTotal('${escapeHtml(sub.id)}')" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 font-bold">
+                  </label>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Điểm tổng (/100)</label>
+                    <input id="total_${escapeHtml(sub.id)}" type="number" min="0" max="100" value="${sub.totalScore !== '' ? sub.totalScore : 88}" class="w-full px-3 py-2 rounded-lg border border-blue-300 bg-blue-50 font-black text-[#001F5C]">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Xếp loại</label>
+                    <select id="rating_${escapeHtml(sub.id)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-bold">
+                      <option value="Xuất sắc" ${sub.rating === 'Xuất sắc' ? 'selected' : ''}>Xuất sắc</option>
+                      <option value="Tốt" ${sub.rating === 'Tốt' || !sub.rating ? 'selected' : ''}>Tốt</option>
+                      <option value="Đạt yêu cầu" ${sub.rating === 'Đạt yêu cầu' ? 'selected' : ''}>Đạt yêu cầu</option>
+                      <option value="Cần luyện thêm" ${sub.rating === 'Cần luyện thêm' ? 'selected' : ''}>Cần luyện thêm</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nhận xét &amp; hướng dẫn chỉnh giọng chi tiết</label>
+                  <textarea id="fb_${escapeHtml(sub.id)}" rows="3" placeholder="Ví dụ: Khẩu hình mở rất tươi, giọng ấm. Chú ý lấy hơi sâu hơn ở câu cuối để không bị hụt hơi nhé..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${escapeHtml(sub.feedback)}</textarea>
+                </div>
+                <button type="button" onclick="submitGrade('${escapeHtml(sub.id)}')" class="w-full py-2.5 btn-3d-ocean text-xs uppercase">Lưu chấm điểm và gửi nhận xét</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        wrap.innerHTML = '<p class="text-center text-sm text-red-600 py-6">Không thể tải danh sách bài nộp lúc này.</p>';
+      }
+    }
+
+    function recalcSubTotal(subId) {
+      const inputs = document.querySelectorAll(`input[data-sub="${subId}"]`);
+      let sum = 0;
+      inputs.forEach((inp) => { sum += Math.min(25, Math.max(0, Number(inp.value) || 0)); });
+      const totalEl = document.getElementById('total_' + subId);
+      const ratingEl = document.getElementById('rating_' + subId);
+      if (totalEl) totalEl.value = sum;
+      if (ratingEl) ratingEl.value = sum >= 90 ? 'Xuất sắc' : (sum >= 75 ? 'Tốt' : (sum >= 60 ? 'Đạt yêu cầu' : 'Cần luyện thêm'));
+    }
+
+    async function submitGrade(subId) {
+      if (!LEC_SESSION) return;
+      const criteriaScores = {};
+      document.querySelectorAll(`input[data-sub="${subId}"]`).forEach((inp) => {
+        criteriaScores[inp.dataset.crit] = Number(inp.value) || 0;
+      });
+      const totalScore = Number(document.getElementById('total_' + subId).value) || 0;
+      const rating = document.getElementById('rating_' + subId).value;
+      const feedback = document.getElementById('fb_' + subId).value.trim();
+      const res = await postApi({
+        action: 'gradePracticeSubmission',
+        username: LEC_SESSION.username,
+        password: LEC_SESSION.password,
+        submissionId: subId,
+        totalScore, rating, feedback, criteriaScores,
+        graderName: LEC_SESSION.name
+      });
+      showModal(res.status === 'success' ? 'Đã lưu điểm và nhận xét' : 'Chưa thể lưu', res.message || 'Hoàn tất chấm bài.', 'Chấm bài');
+      if (res.status === 'success') loadSubmissions('all');
+    }
+
+    /* ==================== GOOGLE MEET & NHẮN TIN 2 CHIỀU ==================== */
+    async function saveMeetConfig() {
+      if (!LEC_SESSION) return;
+      const meetUrl = document.getElementById('meetUrlInput').value.trim();
+      const scheduleNote = document.getElementById('meetNoteInput').value.trim();
+      const isLive = document.getElementById('meetIsLiveCheck').checked;
+      document.getElementById('lecOpenMeetBtn').href = meetUrl || 'https://meet.google.com/';
+      const res = await postApi({
+        action: 'updateMeetConfig',
+        username: LEC_SESSION.username,
+        password: LEC_SESSION.password,
+        meetUrl, scheduleNote, isLive
+      });
+      showModal('Cập nhật Google Meet', res.message || 'Đã lưu cấu hình phòng Google Meet.', 'Google Meet');
+    }
+
+    async function loadLecturerMessages() {
+      if (!CFG.APPS_SCRIPT_URL) return;
+      try {
+        const r = await fetch(CFG.APPS_SCRIPT_URL + '?action=messages&role=lecturer&_t=' + Date.now(), { cache: 'no-store' });
+        const data = await r.json();
+        if (data.meet) {
+          document.getElementById('meetUrlInput').value = data.meet.url || '';
+          document.getElementById('meetNoteInput').value = data.meet.scheduleNote || '';
+          document.getElementById('meetIsLiveCheck').checked = !!data.meet.isLive;
+          document.getElementById('lecOpenMeetBtn').href = data.meet.url || 'https://meet.google.com/';
+        }
+        MSG_THREADS = data.threads || [];
+        const listEl = document.getElementById('lecThreadList');
+        if (!MSG_THREADS.length) {
+          listEl.innerHTML = '<p class="text-xs text-slate-500 text-center py-6">Chưa có tin nhắn nào từ học viên.</p>';
+          return;
+        }
+        listEl.innerHTML = MSG_THREADS.map((t) => `
+          <button type="button" onclick="openStudentThread('${escapeHtml(t.studentCode)}')" class="w-full text-left p-3 rounded-xl border ${ACTIVE_THREAD_CODE === t.studentCode ? 'bg-blue-50 border-[#0057B8]' : 'bg-white border-slate-200 hover:bg-slate-50'}">
+            <p class="font-extrabold text-xs text-[#001F5C] truncate">${escapeHtml(t.studentName)}</p>
+            <p class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(t.lastMessage)}</p>
+            <p class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(t.lastTime)}</p>
+          </button>
+        `).join('');
+        if (ACTIVE_THREAD_CODE) openStudentThread(ACTIVE_THREAD_CODE);
+        else openStudentThread(MSG_THREADS[0].studentCode);
+      } catch (e) {}
+    }
+
+    function openStudentThread(code) {
+      ACTIVE_THREAD_CODE = code;
+      const t = MSG_THREADS.find((x) => x.studentCode === code);
+      if (!t) return;
+      document.getElementById('lecActiveChatHeader').textContent = 'Đang trao đổi cùng: ' + t.studentName + ' (' + t.studentCode + ')';
+      const box = document.getElementById('lecActiveChatMessages');
+      box.innerHTML = (t.messages || []).map((m) => `
+        <div class="${m.senderRole === 'lecturer' ? 'ml-auto bg-[#0057B8] text-white' : 'mr-auto bg-slate-100 text-slate-800'} max-w-[82%] px-3.5 py-2.5 rounded-2xl">
+          <p class="text-[10px] font-bold opacity-75 mb-0.5">${escapeHtml(m.senderName)} • ${escapeHtml(m.time)}</p>
+          <p class="text-xs sm:text-sm whitespace-pre-line">${escapeHtml(m.content)}</p>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    document.getElementById('lecReplyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!LEC_SESSION || !ACTIVE_THREAD_CODE) return;
+      const inp = document.getElementById('lecReplyInput');
+      const content = inp.value.trim();
+      if (!content) return;
+      const t = MSG_THREADS.find((x) => x.studentCode === ACTIVE_THREAD_CODE);
+      inp.value = '';
+      await postApi({
+        action: 'sendDirectMessage',
+        username: LEC_SESSION.username,
+        password: LEC_SESSION.password,
+        studentCode: ACTIVE_THREAD_CODE,
+        studentName: t ? t.studentName : ACTIVE_THREAD_CODE,
+        senderRole: 'lecturer',
+        content
+      });
+      loadLecturerMessages();
+    });
+
+    /* ==================== YOUTUBE SYNC & CLOUD RUN AI ==================== */
     document.getElementById('btnSyncYoutube').addEventListener('click', async () => {
       if (!LEC_SESSION) return;
       const playlistUrl = document.getElementById('ytPlaylistInput').value.trim();
-      if (!playlistUrl) {
-        showModal('Thiếu đường dẫn', 'Vui lòng nhập đường dẫn Danh sách phát YouTube trước khi đồng bộ.', 'Lưu ý');
+      const res = await postApi({ action: 'syncYoutubePlaylist', username: LEC_SESSION.username, password: LEC_SESSION.password, playlistUrl });
+      showModal('Đồng bộ Video YouTube', res.message || 'Hoàn tất đồng bộ.', 'YouTube Sync');
+    });
+
+    document.getElementById('btnCloudRunSync').addEventListener('click', async () => {
+      if (!CFG.CLOUD_RUN_SYNC_URL) {
+        showModal('Chưa cấu hình Cloud Run', 'Vui lòng triển khai thư mục lgn-cloudrun-v2.0 lên Google Cloud Run theo hướng dẫn DEPLOY_CLOUD_RUN.md và dán URL vào config.js.', 'Cloud Run AI');
         return;
       }
-      const btn = document.getElementById('btnSyncYoutube');
-      btn.disabled = true; btn.textContent = 'Đang đồng bộ YouTube...';
+      const btn = document.getElementById('btnCloudRunSync');
+      btn.disabled = true; btn.textContent = 'Cloud Run đang tạo bài tập...';
       try {
-        const res = await postApi({
-          action: 'syncYoutubePlaylist',
-          username: LEC_SESSION.username,
-          password: LEC_SESSION.password,
-          playlistUrl
+        const playlistUrl = document.getElementById('ytPlaylistInput').value.trim();
+        const r = await fetch(CFG.CLOUD_RUN_SYNC_URL.replace(/\/+$/, '') + '/api/auto-sync-youtube', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ playlistUrl })
         });
-        if (res.lastSynced) {
-          document.getElementById('ytSyncMeta').textContent = 'Đồng bộ gần nhất: ' + res.lastSynced + ' | Tổng số buổi hiện có: ' + (res.totalLessons || 0);
-        }
-        showModal(
-          res.status === 'success' ? 'Đồng bộ YouTube thành công' : 'Kết quả đồng bộ YouTube',
-          res.message || 'Đã hoàn tất kiểm tra Danh sách phát.',
-          res.status === 'success' ? 'Hoàn tất' : 'Lưu ý'
-        );
+        const data = await r.json();
+        showModal('Cloud Run AI Hoàn Tất', data.message || 'Đã tự động đồng bộ video và tạo bài tập thực hành mới.', 'Cloud Run AI');
       } catch (err) {
-        showModal('Lỗi đồng bộ', 'Không thể kết nối máy chủ để đồng bộ Danh sách phát YouTube.', 'Lỗi');
+        showModal('Lỗi gọi Cloud Run', 'Không thể kết nối dịch vụ Cloud Run lúc này.', 'Lỗi');
       } finally {
-        btn.disabled = false; btn.textContent = 'Lưu link và Đồng bộ Video ngay';
+        btn.disabled = false; btn.textContent = 'Chạy Cloud Run AI Tạo Bài Tập';
       }
     });
 
+    document.getElementById('addPracticeForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!LEC_SESSION) return;
+      const res = await postApi({
+        action: 'addPracticeAssignment',
+        username: LEC_SESSION.username,
+        password: LEC_SESSION.password,
+        buoi: Number(document.getElementById('prBuoi').value) || 1,
+        tieuDe: document.getElementById('prTitle').value.trim(),
+        mucTieu: document.getElementById('prGoal').value.trim(),
+        huongDan: document.getElementById('prGuide').value.trim(),
+        yeuCauVideo: document.getElementById('prVideoReq').value.trim()
+      });
+      if (res.status === 'success') e.target.reset();
+      showModal('Bài tập thực hành', res.message || 'Đã thêm bài tập thành công.', 'Hoàn tất');
+    });
+
+    /* ==================== CSV & REMINDERS ==================== */
     function downloadCsvTemplate(type) {
-      let csv = '';
-      let filename = 'Mau_LuyenGiongNoi.csv';
+      let csv = '', filename = 'Mau_LuyenGiongNoi.csv';
       if (type === 'lessons') {
         filename = 'Mau_BuoiHoc_Video_LuyenGiongNoi.csv';
-        csv = 'Buoi,Ngay,Tieu_De,Tom_Tat,Link_YouTube,Link_TaiLieu\n' +
-          '1,26/12/2026,"Tác động gián tiếp của MC, Trợ giảng & Kỹ thuật mở khẩu hình","Hướng dẫn mở khẩu hình, điều tiết hơi thở và thực hành bài thơ Tiếng Việt.","https://www.youtube.com/watch?v=yi9oJmovi88",""\n';
+        csv = 'Buoi,Ngay,Tieu_De,Tom_Tat,Link_YouTube,Link_TaiLieu\n1,26/12/2026,"Tác động gián tiếp của MC, Trợ giảng","Mở khẩu hình và thực hành bài thơ Tiếng Việt","https://www.youtube.com/watch?v=yi9oJmovi88",""\n';
       } else if (type === 'quizzes') {
         filename = 'Mau_OnTap_LuyenGiongNoi.csv';
-        csv = 'Buoi,Cau_Hoi,Dap_An_A,Dap_An_B,Dap_An_C,Dap_An_D,Dap_An_Dung,Giai_Thich\n' +
-          '1,"Đâu là thức uống an toàn và tốt nhất cho dây thanh quản?","Cà phê đặc","Nước đá lạnh","Sữa đặc","Nước lọc ấm","D","Nước lọc ấm giữ ẩm thanh quản tốt nhất và không tạo đờm."\n';
+        csv = 'Buoi,Cau_Hoi,Dap_An_A,Dap_An_B,Dap_An_C,Dap_An_D,Dap_An_Dung,Giai_Thich\n1,"Đâu là thức uống tốt nhất cho thanh quản?","Cà phê","Nước đá","Sữa đặc","Nước lọc ấm","D","Nước lọc ấm giữ ẩm thanh quản tốt nhất."\n';
       } else {
         filename = 'Mau_DeThi_CuoiKhoa_LuyenGiongNoi.csv';
-        csv = 'Ma_Cau,Cau_Hoi,Dap_An_A,Dap_An_B,Dap_An_C,Dap_An_D,Dap_An_Dung\n' +
-          'Q1,"Giọng trung giúp tăng khả năng ghi nhớ thông tin lên bao nhiêu phần trăm?","10%","20%","35%","80%","C"\n';
+        csv = 'Ma_Cau,Cau_Hoi,Dap_An_A,Dap_An_B,Dap_An_C,Dap_An_D,Dap_An_Dung\nQ1,"Giọng trung giúp tăng khả năng ghi nhớ thêm bao nhiêu phần trăm?","10%","20%","35%","80%","C"\n';
       }
       const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = filename; a.click();
+      const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
       URL.revokeObjectURL(url);
-      showModal('Đã tải file mẫu', 'File ' + filename + ' đã sẵn sàng (chuẩn tiếng Việt UTF-8 BOM để mở trên Excel không bị lỗi font).', 'Tải xuống');
+      showModal('Đã tải file mẫu', 'File ' + filename + ' chuẩn tiếng Việt UTF-8 BOM đã sẵn sàng.', 'Tải xuống');
     }
 
     function parseCsvText(text) {
-      const rows = [];
-      let row = [], cell = '', inQuotes = false;
+      const rows = []; let row = [], cell = '', inQuotes = false;
       const clean = text.replace(/^\uFEFF/, '');
       for (let i = 0; i < clean.length; i++) {
         const ch = clean[i], next = clean[i + 1];
@@ -319,53 +636,29 @@
           else if (ch === ',') { row.push(cell.trim()); cell = ''; }
           else if (ch === '\n' || ch === '\r') {
             if (ch === '\r' && next === '\n') i++;
-            row.push(cell.trim());
-            if (row.some(Boolean)) rows.push(row);
+            row.push(cell.trim()); if (row.some(Boolean)) rows.push(row);
             row = []; cell = '';
           } else cell += ch;
         }
       }
-      if (cell.length || row.length) {
-        row.push(cell.trim());
-        if (row.some(Boolean)) rows.push(row);
-      }
+      if (cell.length || row.length) { row.push(cell.trim()); if (row.some(Boolean)) rows.push(row); }
       return rows;
     }
 
     document.getElementById('btnUploadCsv').addEventListener('click', async () => {
       if (!LEC_SESSION) return;
       const file = document.getElementById('csvFileInput').files[0];
-      if (!file) {
-        showModal('Chưa chọn tệp', 'Vui lòng chọn tệp .CSV cần tải lên.', 'Lưu ý');
-        return;
-      }
-      const uploadType = document.getElementById('uploadType').value;
-      const text = await file.text();
-      const rows = parseCsvText(text);
-      if (rows.length < 2) {
-        showModal('Tệp chưa có dữ liệu', 'Tệp CSV cần có ít nhất 1 dòng tiêu đề và 1 dòng nội dung.', 'Lưu ý');
-        return;
-      }
-      const btn = document.getElementById('btnUploadCsv');
-      btn.disabled = true; btn.textContent = 'Đang cập nhật dữ liệu...';
-      try {
-        const res = await postApi({
-          action: 'lecturerUpload',
-          username: LEC_SESSION.username,
-          password: LEC_SESSION.password,
-          uploadType,
-          rows: rows.slice(1)
-        });
-        showModal(
-          res.status === 'success' ? 'Cập nhật thành công' : 'Không thể cập nhật',
-          res.message || 'Đã đồng bộ dữ liệu mới lên hệ thống.',
-          res.status === 'success' ? 'Hoàn tất' : 'Lưu ý'
-        );
-      } catch (err) {
-        showModal('Lỗi tải lên', 'Vui lòng thử lại sau giây lát.', 'Lỗi');
-      } finally {
-        btn.disabled = false; btn.textContent = 'Tải lên và Cập nhật ngay';
-      }
+      if (!file) { showModal('Chưa chọn tệp', 'Vui lòng chọn file .CSV cần tải lên.', 'Lưu ý'); return; }
+      const rows = parseCsvText(await file.text());
+      if (rows.length < 2) { showModal('Tệp trống', 'File CSV cần có dòng tiêu đề và ít nhất 1 dòng dữ liệu.', 'Lưu ý'); return; }
+      const res = await postApi({
+        action: 'lecturerUpload',
+        username: LEC_SESSION.username,
+        password: LEC_SESSION.password,
+        uploadType: document.getElementById('uploadType').value,
+        rows: rows.slice(1)
+      });
+      showModal('Cập nhật CSV', res.message || 'Đã cập nhật dữ liệu thành công.', 'Hoàn tất');
     });
 
     function renderBusyList() {
@@ -375,40 +668,24 @@
         return;
       }
       wrap.innerHTML = BUSY_MEMBERS.map((m) => `
-        <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="py-3 flex items-center justify-between gap-3">
           <div>
-            <p class="font-extrabold text-[#001F5C] text-sm">${escapeHtml(m.fullName)} <span class="text-xs font-semibold text-slate-500">(${escapeHtml(m.code)})</span></p>
+            <p class="font-extrabold text-[#001F5C] text-sm">${escapeHtml(m.fullName)} (${escapeHtml(m.code)})</p>
             <p class="text-xs text-slate-600">Ôn tập: ${m.quizCount || 0} buổi | Điểm thi: ${m.bestExam || 0}%</p>
           </div>
-          <button type="button" onclick="sendSingleReminder('${escapeHtml(m.code)}')" class="px-4 py-2 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold hover:bg-amber-200">Gửi thư nhắc học</button>
+          <button type="button" onclick="sendSingleReminder('${escapeHtml(m.code)}')" class="px-4 py-1.5 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">Gửi thư nhắc</button>
         </div>
       `).join('');
     }
 
     async function sendSingleReminder(targetCode) {
-      if (!LEC_SESSION) return;
-      const res = await postApi({
-        action: 'sendReminder',
-        mode: 'single',
-        targetCode,
-        senderName: LEC_SESSION.name
-      });
-      showModal('Gửi thư nhắc nhở', res.message || 'Đã gửi thư động viên học tập đến học viên.', 'Thông báo');
+      const res = await postApi({ action: 'sendReminder', mode: 'single', targetCode, senderName: LEC_SESSION.name });
+      showModal('Gửi thư nhắc nhở', res.message || 'Đã gửi thư động viên.', 'Thông báo');
     }
-
     document.getElementById('btnBulkRemind').addEventListener('click', async () => {
-      if (!LEC_SESSION) return;
-      const res = await postApi({
-        action: 'sendReminder',
-        mode: 'bulk',
-        senderName: LEC_SESSION.name
-      });
-      showModal('Gửi thư đồng loạt', res.message || 'Đã hoàn tất gửi thư nhắc nhở học viên bận rộn.', 'Hoàn tất');
+      const res = await postApi({ action: 'sendReminder', mode: 'bulk', senderName: LEC_SESSION.name });
+      showModal('Gửi thư đồng loạt', res.message || 'Đã gửi thư nhắc học viên bận rộn.', 'Hoàn tất');
     });
-
-    function escapeHtml(s) {
-      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    }
   </script>
 </body>
 </html>

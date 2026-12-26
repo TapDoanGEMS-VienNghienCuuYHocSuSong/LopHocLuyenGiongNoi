@@ -186,6 +186,8 @@
       <!-- Thanh điều hướng 7 Tab tính năng chuẩn Dinh Dưỡng Khoa Học -->
       <div class="flex flex-wrap items-center justify-center gap-2 bg-white p-2.5 rounded-3xl shadow-sm border border-blue-100">
         <button type="button" onclick="switchPortalTab('videos')" data-tab="videos" class="portal-tab-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#001F5C] transition">Kho Video Xem Lại</button>
+        <button type="button" onclick="switchPortalTab('practice')" data-tab="practice" class="portal-tab-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#001F5C] transition">Bài Tập Thực Hành</button>
+        <button type="button" onclick="switchPortalTab('connect')" data-tab="connect" class="portal-tab-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#001F5C] transition">Google Meet &amp; Nhắn Tin</button>
         <button type="button" onclick="switchPortalTab('resources')" data-tab="resources" class="portal-tab-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#001F5C] transition">Tài Liệu Học Tập</button>
         <button type="button" onclick="switchPortalTab('quizzes')" data-tab="quizzes" class="portal-tab-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#001F5C] transition">Ôn Tập Từng Buổi</button>
         <button type="button" onclick="switchPortalTab('exam')" data-tab="exam" class="portal-tab-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#001F5C] transition">Thi Cuối Khóa</button>
@@ -235,6 +237,143 @@
               <div id="videoListContainer" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1"></div>
             </div>
           </div>
+        </div>
+      </div>
+
+
+      <!-- TAB 2 (v2.0): BÀI TẬP THỰC HÀNH & NỘP VIDEO CHO GIẢNG VIÊN CHẤM -->
+      <div id="tab-practice" class="portal-tab-panel hidden space-y-6">
+        <div class="card-surface p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 border-b border-blue-50 pb-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-[#0057B8] text-xs font-extrabold uppercase tracking-wider">Thực hành theo bài giảng</span>
+              <h3 class="text-xl sm:text-2xl font-black text-[#001F5C] mt-1">Bài Tập Thực Hành &amp; Nộp Video Sửa Giọng</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">Mỗi bài giảng trên YouTube đều có bài tập thực hành tương ứng. Bạn có thể quay video trực tiếp, tải video từ máy hoặc dán link video để Cô Phương Chi xem, chấm điểm và nhận xét chi tiết.</p>
+            </div>
+            <button type="button" onclick="refreshStudentPortalData()" class="px-4 py-2.5 rounded-full bg-blue-50 hover:bg-blue-100 text-[#0057B8] text-xs font-extrabold border border-blue-200 shrink-0">Làm mới danh sách bài tập</button>
+          </div>
+
+          <div id="practiceAssignmentsList" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Khung nộp bài thực hành video -->
+        <div id="practiceSubmitBox" class="card-surface p-5 sm:p-6 space-y-5 border-2 border-blue-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-blue-50 pb-3">
+            <div>
+              <h4 class="text-lg font-black text-[#001F5C]">Nộp Video Bài Tập Thực Hành Về Nhà</h4>
+              <p class="text-xs text-slate-500">Chọn bài tập, sau đó chọn 1 trong 3 cách nộp: Quay trực tiếp, Tải tệp video (tối đa 15MB) hoặc Dán đường dẫn video.</p>
+            </div>
+            <span id="practiceSelectedBadge" class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-extrabold">Chưa chọn bài tập</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="practiceAssignmentSelect" class="block text-xs font-extrabold text-[#001F5C] mb-1.5">Chọn bài tập thực hành</label>
+              <select id="practiceAssignmentSelect" onchange="onSelectPracticeAssignment()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-[#001F5C] mb-1.5">Chọn cách nộp video</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" id="modeBtnRecord" onclick="setSubmitVideoMode('record')" class="px-2.5 py-2.5 rounded-xl text-xs font-extrabold border border-blue-200 bg-[#0057B8] text-white transition">Quay trực tiếp</button>
+                <button type="button" id="modeBtnFile" onclick="setSubmitVideoMode('file')" class="px-2.5 py-2.5 rounded-xl text-xs font-extrabold border border-blue-200 bg-white text-[#001F5C] hover:bg-blue-50 transition">Tải tệp video</button>
+                <button type="button" id="modeBtnUrl" onclick="setSubmitVideoMode('url')" class="px-2.5 py-2.5 rounded-xl text-xs font-extrabold border border-blue-200 bg-white text-[#001F5C] hover:bg-blue-50 transition">Dán link video</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cách 1: Quay video trực tiếp bằng camera/mic trình duyệt -->
+          <div id="submitModeRecord" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-xs font-bold text-slate-700">Quay video trực tiếp từ camera và micro của thiết bị (khuyến nghị 1–2 phút, dưới 15MB).</p>
+              <span id="recordTimerBadge" class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-extrabold">00:00</span>
+            </div>
+            <div class="aspect-video max-w-lg mx-auto rounded-2xl overflow-hidden bg-slate-900 border border-slate-300 flex items-center justify-center">
+              <video id="practiceRecordPreview" class="w-full h-full object-cover" playsinline muted></video>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              <button type="button" id="btnStartCamera" onclick="startPracticeCamera()" class="px-4 py-2.5 rounded-full bg-white hover:bg-blue-50 text-[#0057B8] border border-blue-200 text-xs font-extrabold">Bật camera kiểm tra</button>
+              <button type="button" id="btnStartRecord" onclick="startPracticeRecording()" class="px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold">Bắt đầu quay</button>
+              <button type="button" id="btnStopRecord" onclick="stopPracticeRecording()" class="hidden px-5 py-2.5 rounded-full bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold">Dừng quay</button>
+              <button type="button" id="btnClearRecord" onclick="clearPracticeRecordedVideo()" class="hidden px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold">Quay lại</button>
+            </div>
+            <p id="recordStatusText" class="text-center text-xs text-slate-500">Nhấn "Bắt đầu quay" và cho phép trình duyệt truy cập camera, micro.</p>
+          </div>
+
+          <!-- Cách 2: Tải tệp video từ thiết bị -->
+          <div id="submitModeFile" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+            <label for="practiceVideoFile" class="block text-xs font-extrabold text-[#001F5C]">Chọn tệp video (.mp4, .webm, .mov — tối đa 15MB)</label>
+            <input type="file" id="practiceVideoFile" accept="video/*" onchange="handlePracticeFileChange(event)" class="block w-full text-xs text-slate-700 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-extrabold file:bg-blue-50 file:text-[#0057B8] hover:file:bg-blue-100" />
+            <p id="practiceFileInfo" class="text-xs text-slate-500">Video sẽ được lưu an toàn vào thư mục bài nộp của lớp để Giảng viên xem trực tiếp.</p>
+          </div>
+
+          <!-- Cách 3: Dán đường dẫn video -->
+          <div id="submitModeUrl" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+            <label for="practiceVideoUrlInput" class="block text-xs font-extrabold text-[#001F5C]">Đường dẫn video bài thực hành (YouTube không công khai / Google Drive / Facebook)</label>
+            <input type="url" id="practiceVideoUrlInput" placeholder="https://www.youtube.com/watch?v=... hoặc https://drive.google.com/file/d/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+            <p class="text-xs text-slate-500">Nếu gửi link Google Drive, hãy bật quyền "Bất kỳ ai có đường liên kết đều có thể xem" để Giảng viên mở được ngay.</p>
+          </div>
+
+          <div>
+            <label for="practiceStudentNote" class="block text-xs font-extrabold text-[#001F5C] mb-1.5">Ghi chú gửi Giảng viên (không bắt buộc)</label>
+            <textarea id="practiceStudentNote" rows="2" placeholder="Ví dụ: Em đang luyện mở khẩu hình chữ A-E và giữ hơi thở bụng, nhờ Cô góp ý giúp em đoạn đọc thơ..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span id="practiceSubmitFeedback" class="text-xs font-bold text-slate-600"></span>
+            <button type="button" id="btnSubmitPractice" onclick="submitPracticeVideo()" class="px-7 py-3 btn-3d-gold text-xs sm:text-sm uppercase tracking-wide">Nộp bài thực hành</button>
+          </div>
+        </div>
+
+        <!-- Danh sách bài đã nộp & Nhận xét của Giảng viên -->
+        <div class="card-surface p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 border-b border-blue-50 pb-3">
+            <div>
+              <h4 class="text-lg sm:text-xl font-black text-[#001F5C]">Bài Thực Hành Đã Nộp &amp; Nhận Xét Của Giảng Viên</h4>
+              <p class="text-xs text-slate-500">Theo dõi điểm số theo 4 tiêu chí, xếp loại và lời góp ý sửa giọng chi tiết từ Cô Phương Chi.</p>
+            </div>
+            <span id="mySubmissionsCountBadge" class="px-3 py-1 rounded-full bg-blue-50 text-[#0057B8] text-xs font-extrabold">0 bài nộp</span>
+          </div>
+          <div id="mySubmissionsList" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3 (v2.0): GOOGLE MEET TRỰC TIẾP & NHẮN TIN TRAO ĐỔI CÙNG GIẢNG VIÊN -->
+      <div id="tab-connect" class="portal-tab-panel hidden space-y-6">
+        <!-- Thẻ phòng Google Meet trực tiếp -->
+        <div class="card-surface p-5 sm:p-6 border-2 border-blue-100">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="meetStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#0057B8] text-xs font-extrabold border border-blue-200">Theo lịch lớp học</span>
+                <span class="text-xs font-bold text-slate-500">Phòng sửa giọng &amp; hỏi đáp trực tiếp</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-black text-[#001F5C]">Kết Nối Google Meet Cùng Giảng Viên</h3>
+              <p id="meetScheduleNoteText" class="text-sm text-slate-600">Phòng Google Meet mở trao đổi trực tiếp theo lịch lớp và khung giờ sửa giọng 1-1 cùng Cô Phương Chi.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a id="studentMeetJoinBtn" href="https://meet.google.com/" target="_blank" rel="noopener" class="px-6 py-3 btn-3d-gold text-xs sm:text-sm uppercase tracking-wide inline-block text-center">Vào phòng Google Meet trực tiếp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khung chat 2 chiều Học viên <-> Giảng viên -->
+        <div class="card-surface p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blue-50 pb-3">
+            <div>
+              <h4 class="text-lg sm:text-xl font-black text-[#001F5C]">Hộp Thư Trao Đổi Trực Tiếp Với Giảng Viên</h4>
+              <p class="text-xs text-slate-500">Nhắn tin hỏi bài, chia sẻ cảm nhận luyện giọng hoặc hẹn lịch sửa bài 1-1 cùng Cô Phương Chi.</p>
+            </div>
+            <button type="button" onclick="loadDirectMessages(true)" class="px-3.5 py-2 rounded-full bg-blue-50 hover:bg-blue-100 text-[#0057B8] text-xs font-extrabold border border-blue-200">Tải lại tin nhắn</button>
+          </div>
+
+          <div id="directChatBox" class="h-80 overflow-y-auto rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+            <p class="text-center text-xs text-slate-400 py-8">Chưa có tin nhắn nào. Hãy gửi lời chào hoặc câu hỏi đầu tiên đến Cô Phương Chi nhé.</p>
+          </div>
+
+          <form onsubmit="sendStudentDirectMessage(event)" class="flex flex-col sm:flex-row gap-2.5">
+            <input type="text" id="directChatInput" placeholder="Nhập câu hỏi hoặc lời nhắn gửi Giảng viên..." class="flex-1 px-4 py-3 rounded-2xl border border-slate-200 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+            <button type="submit" id="btnSendDirectMsg" class="px-6 py-3 rounded-2xl bg-[#0057B8] hover:bg-[#004494] text-white text-xs sm:text-sm font-extrabold transition shrink-0">Gửi tin nhắn</button>
+          </form>
         </div>
       </div>
 
@@ -516,7 +655,20 @@
       registeredEmailHashes: new Set(),
       referral: { group: '', amb: '', ref: '' },
       student: null,
-      portalData: { lessons: [], resources: [], quizzes: [], exam: [], myResults: [], playlist: {} },
+      portalData: { lessons: [], practiceAssignments: [], mySubmissions: [], resources: [], quizzes: [], exam: [], myResults: [], playlist: {}, meet: {} },
+      submitVideoMode: 'record',
+      recordedVideoBase64: '',
+      recordedVideoMime: 'video/webm',
+      selectedFileBase64: '',
+      selectedFileMime: 'video/mp4',
+      selectedFileName: '',
+      mediaStream: null,
+      mediaRecorder: null,
+      recordedChunks: [],
+      recordTimerInt: null,
+      recordSeconds: 0,
+      directMessages: [],
+      chatPollInt: null,
       communityData: { leaderboard: [], members: [] },
       activeVideoIndex: 0,
       videoMode: 'single',
@@ -637,6 +789,8 @@
         STATE.portalData.quizzes = data.quizzes || [];
         STATE.portalData.exam = data.exam || [];
         STATE.portalData.playlist = data.playlist || { url: CFG.DEFAULT_YOUTUBE_PLAYLIST, id: extractYoutubePlaylistId(CFG.DEFAULT_YOUTUBE_PLAYLIST) };
+        STATE.portalData.practiceAssignments = data.practiceAssignments || [];
+        STATE.portalData.meet = data.meet || {};
       }
     }
 
@@ -860,6 +1014,8 @@
       }
 
       renderVideoSection();
+      renderPracticeSection();
+      renderConnectSection();
       renderResourcesSection();
       renderQuizzesSection();
       renderExamSection();
@@ -869,6 +1025,8 @@
     }
 
     function logoutStudent() {
+      stopPracticeCameraStream();
+      stopDirectChatPolling();
       STATE.student = null;
       document.getElementById('studentPortal').classList.add('hidden');
       document.getElementById('heroSection').classList.remove('hidden');
@@ -884,6 +1042,14 @@
       document.querySelectorAll('.portal-tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabId));
       const panel = document.getElementById('tab-' + tabId);
       if (panel) panel.classList.remove('hidden');
+      if (tabId !== 'practice') stopPracticeCameraStream();
+      if (tabId === 'connect') {
+        renderConnectSection();
+        loadDirectMessages(false);
+        startDirectChatPolling();
+      } else {
+        stopDirectChatPolling();
+      }
     }
 
     /* ==================== TAB 1: KHO VIDEO TỰ ĐỘNG YOUTUBE PLAYLIST ==================== */
@@ -1291,6 +1457,488 @@
 
     parseReferralFromUrl();
     loadInitialData();
+  
+    /* ==================== v2.0: BÀI TẬP THỰC HÀNH, NỘP VIDEO & CHẤM ĐIỂM ==================== */
+    function getVideoEmbedHtml(url) {
+      const u = String(url || '').trim();
+      if (!u) return '';
+      const ytMatch = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+      if (ytMatch) {
+        return '<div class="aspect-video rounded-xl overflow-hidden bg-slate-900"><iframe class="w-full h-full" src="https://www.youtube.com/embed/' + ytMatch[1] + '" frameborder="0" allowfullscreen></iframe></div>';
+      }
+      const gdMatch = u.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+      if (gdMatch) {
+        return '<div class="aspect-video rounded-xl overflow-hidden bg-slate-900"><iframe class="w-full h-full" src="https://drive.google.com/file/d/' + gdMatch[1] + '/preview" allow="autoplay" allowfullscreen></iframe></div>';
+      }
+      return '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener" class="inline-flex items-center px-4 py-2 rounded-full bg-blue-50 text-[#0057B8] text-xs font-extrabold border border-blue-200 hover:bg-blue-100">Mở liên kết video bài nộp</a>';
+    }
+
+    async function refreshStudentPortalData() {
+      if (!STATE.student || !CFG.APPS_SCRIPT_URL) return;
+      try {
+        const res = await fetch(CFG.APPS_SCRIPT_URL + '?action=studentPortalData&code=' + encodeURIComponent(STATE.student.code) + '&_t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.status === 'ok') {
+            STATE.portalData = data;
+            renderVideoSection();
+            renderPracticeSection();
+            renderConnectSection();
+            renderQuizzesSection();
+            showCenterModal('Đã cập nhật dữ liệu mới nhất', 'Danh sách bài tập thực hành, video bài giảng và nhận xét từ Giảng viên đã được làm mới.');
+          }
+        }
+      } catch (e) {}
+    }
+
+    function renderPracticeSection() {
+      const list = STATE.portalData.practiceAssignments || [];
+      const container = document.getElementById('practiceAssignmentsList');
+      const sel = document.getElementById('practiceAssignmentSelect');
+      if (!container || !sel) return;
+
+      if (!list.length) {
+        container.innerHTML = '<div class="col-span-full p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-500">Chưa có bài tập thực hành nào. Khi có video bài giảng mới trên YouTube, hệ thống sẽ tự động cập nhật bài tập tại đây.</div>';
+        sel.innerHTML = '<option value="">Chưa có bài tập</option>';
+      } else {
+        container.innerHTML = list.map((a) => {
+          const stepsHtml = escapeHtml(a.huongDan || '').replace(/\n/g, '<br>');
+          return `
+            <div class="rounded-2xl bg-gradient-to-br from-white to-blue-50/40 border border-blue-100 p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-sm">
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full bg-[#0057B8] text-white text-xs font-extrabold">Buổi ${escapeHtml(a.buoi)} • ${escapeHtml(a.id)}</span>
+                  <span class="text-[11px] font-bold text-slate-500">${escapeHtml(a.nguonTao || 'Theo nội dung bài giảng')}</span>
+                </div>
+                <h4 class="text-base font-black text-[#001F5C]">${escapeHtml(a.tieuDe)}</h4>
+                <p class="text-xs text-slate-700"><span class="font-extrabold text-[#0057B8]">Mục tiêu:</span> ${escapeHtml(a.mucTieu)}</p>
+                <div class="p-3 rounded-xl bg-white border border-blue-100 text-xs text-slate-700 leading-relaxed">${stepsHtml}</div>
+                <p class="text-xs text-slate-600"><span class="font-extrabold text-amber-700">Yêu cầu video:</span> ${escapeHtml(a.yeuCauVideo)}</p>
+                <p class="text-[11px] text-slate-500"><span class="font-bold text-slate-700">Tiêu chí chấm (100đ):</span> ${escapeHtml(a.tieuChiCham)}</p>
+              </div>
+              <div class="pt-2 border-t border-blue-100/70 flex justify-end">
+                <button type="button" onclick="choosePracticeAssignment('${escapeHtml(a.id)}')" class="px-4 py-2 rounded-full bg-blue-50 hover:bg-[#0057B8] hover:text-white text-[#0057B8] text-xs font-extrabold border border-blue-200 transition">Chọn nộp bài tập này</button>
+              </div>
+            </div>`;
+        }).join('');
+
+        const prevVal = sel.value;
+        sel.innerHTML = list.map((a) => '<option value="' + escapeHtml(a.id) + '" data-buoi="' + escapeHtml(a.buoi) + '">Buổi ' + escapeHtml(a.buoi) + ' — ' + escapeHtml(a.tieuDe) + '</option>').join('');
+        if (prevVal && list.some((a) => a.id === prevVal)) sel.value = prevVal;
+        onSelectPracticeAssignment();
+      }
+
+      renderMySubmissions();
+    }
+
+    function choosePracticeAssignment(assignmentId) {
+      const sel = document.getElementById('practiceAssignmentSelect');
+      if (sel) {
+        sel.value = assignmentId;
+        onSelectPracticeAssignment();
+      }
+      const box = document.getElementById('practiceSubmitBox');
+      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function onSelectPracticeAssignment() {
+      const sel = document.getElementById('practiceAssignmentSelect');
+      const badge = document.getElementById('practiceSelectedBadge');
+      if (!sel || !badge) return;
+      const opt = sel.options[sel.selectedIndex];
+      badge.textContent = opt && sel.value ? ('Đang chọn: ' + sel.value) : 'Chưa chọn bài tập';
+    }
+
+    function setSubmitVideoMode(mode) {
+      STATE.submitVideoMode = mode;
+      const modes = ['record', 'file', 'url'];
+      modes.forEach((m) => {
+        const panel = document.getElementById('submitMode' + m.charAt(0).toUpperCase() + m.slice(1));
+        const btn = document.getElementById('modeBtn' + m.charAt(0).toUpperCase() + m.slice(1));
+        if (panel) panel.classList.toggle('hidden', m !== mode);
+        if (btn) {
+          btn.classList.toggle('bg-[#0057B8]', m === mode);
+          btn.classList.toggle('text-white', m === mode);
+          btn.classList.toggle('bg-white', m !== mode);
+          btn.classList.toggle('text-[#001F5C]', m !== mode);
+        }
+      });
+      if (mode !== 'record') stopPracticeCameraStream();
+    }
+
+    async function startPracticeCamera() {
+      const videoEl = document.getElementById('practiceRecordPreview');
+      const statusEl = document.getElementById('recordStatusText');
+      try {
+        stopPracticeCameraStream();
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 360 } }, audio: true });
+        STATE.mediaStream = stream;
+        videoEl.srcObject = stream;
+        videoEl.muted = true;
+        videoEl.controls = false;
+        await videoEl.play();
+        statusEl.textContent = 'Camera và micro đã sẵn sàng. Nhấn "Bắt đầu quay" khi bạn muốn ghi hình bài thực hành.';
+      } catch (err) {
+        statusEl.textContent = 'Không thể truy cập camera/micro. Bạn có thể chuyển sang "Tải tệp video" hoặc "Dán link video".';
+      }
+    }
+
+    function stopPracticeCameraStream() {
+      if (STATE.recordTimerInt) { clearInterval(STATE.recordTimerInt); STATE.recordTimerInt = null; }
+      if (STATE.mediaRecorder && STATE.mediaRecorder.state !== 'inactive') {
+        try { STATE.mediaRecorder.stop(); } catch (e) {}
+      }
+      if (STATE.mediaStream) {
+        STATE.mediaStream.getTracks().forEach((t) => t.stop());
+        STATE.mediaStream = null;
+      }
+    }
+
+    async function startPracticeRecording() {
+      const statusEl = document.getElementById('recordStatusText');
+      if (!STATE.mediaStream) {
+        await startPracticeCamera();
+        if (!STATE.mediaStream) return;
+      }
+      STATE.recordedChunks = [];
+      STATE.recordedVideoBase64 = '';
+      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus') ? 'video/webm;codecs=vp8,opus' : 'video/webm';
+      STATE.recordedVideoMime = 'video/webm';
+      try {
+        const mr = new MediaRecorder(STATE.mediaStream, { mimeType: mimeType, videoBitsPerSecond: 650000 });
+        STATE.mediaRecorder = mr;
+        mr.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) STATE.recordedChunks.push(ev.data); };
+        mr.onstop = () => {
+          const blob = new Blob(STATE.recordedChunks, { type: 'video/webm' });
+          const sizeMB = (blob.size / (1024 * 1024)).toFixed(2);
+          const videoEl = document.getElementById('practiceRecordPreview');
+          videoEl.srcObject = null;
+          videoEl.src = URL.createObjectURL(blob);
+          videoEl.muted = false;
+          videoEl.controls = true;
+          if (blob.size > 15 * 1024 * 1024) {
+            STATE.recordedVideoBase64 = '';
+            statusEl.textContent = 'Video dài hơn 15MB (' + sizeMB + 'MB). Vui lòng quay ngắn gọn 1–2 phút hoặc tải lên YouTube/Drive rồi dán link.';
+            return;
+          }
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            STATE.recordedVideoBase64 = String(reader.result || '');
+            statusEl.textContent = 'Đã ghi hình xong (' + sizeMB + 'MB). Bạn có thể xem lại phía trên và nhấn "Nộp bài thực hành".';
+          };
+          reader.readAsDataURL(blob);
+        };
+        mr.start();
+        STATE.recordSeconds = 0;
+        document.getElementById('recordTimerBadge').textContent = '00:00';
+        STATE.recordTimerInt = setInterval(() => {
+          STATE.recordSeconds++;
+          const mm = String(Math.floor(STATE.recordSeconds / 60)).padStart(2, '0');
+          const ss = String(STATE.recordSeconds % 60).padStart(2, '0');
+          document.getElementById('recordTimerBadge').textContent = mm + ':' + ss;
+        }, 1000);
+        document.getElementById('btnStartRecord').classList.add('hidden');
+        document.getElementById('btnStopRecord').classList.remove('hidden');
+        document.getElementById('btnClearRecord').classList.add('hidden');
+        statusEl.textContent = 'Đang ghi hình bài thực hành luyện giọng...';
+      } catch (e) {
+        statusEl.textContent = 'Trình duyệt chưa hỗ trợ quay trực tiếp. Hãy chọn "Tải tệp video" hoặc "Dán link video".';
+      }
+    }
+
+    function stopPracticeRecording() {
+      if (STATE.recordTimerInt) { clearInterval(STATE.recordTimerInt); STATE.recordTimerInt = null; }
+      if (STATE.mediaRecorder && STATE.mediaRecorder.state !== 'inactive') {
+        STATE.mediaRecorder.stop();
+      }
+      if (STATE.mediaStream) {
+        STATE.mediaStream.getTracks().forEach((t) => t.stop());
+        STATE.mediaStream = null;
+      }
+      document.getElementById('btnStartRecord').classList.remove('hidden');
+      document.getElementById('btnStopRecord').classList.add('hidden');
+      document.getElementById('btnClearRecord').classList.remove('hidden');
+    }
+
+    function clearPracticeRecordedVideo() {
+      STATE.recordedVideoBase64 = '';
+      STATE.recordedChunks = [];
+      const videoEl = document.getElementById('practiceRecordPreview');
+      videoEl.src = '';
+      videoEl.controls = false;
+      document.getElementById('recordTimerBadge').textContent = '00:00';
+      document.getElementById('btnClearRecord').classList.add('hidden');
+      document.getElementById('recordStatusText').textContent = 'Đã xóa bản ghi tạm. Bạn có thể nhấn "Bắt đầu quay" để ghi lại.';
+    }
+
+    function handlePracticeFileChange(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      const infoEl = document.getElementById('practiceFileInfo');
+      STATE.selectedFileBase64 = '';
+      if (!file) return;
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+      if (file.size > 15 * 1024 * 1024) {
+        infoEl.textContent = 'Tệp quá lớn (' + sizeMB + 'MB). Để tải trực tiếp, hãy chọn video dưới 15MB hoặc tải lên YouTube/Google Drive rồi dán đường dẫn.';
+        return;
+      }
+      infoEl.textContent = 'Đang chuẩn bị tệp ' + file.name + ' (' + sizeMB + 'MB)...';
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        STATE.selectedFileBase64 = String(reader.result || '');
+        STATE.selectedFileMime = file.type || 'video/mp4';
+        STATE.selectedFileName = file.name;
+        infoEl.textContent = 'Đã sẵn sàng nộp: ' + file.name + ' (' + sizeMB + 'MB). Nhấn "Nộp bài thực hành" để gửi Giảng viên.';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function submitPracticeVideo() {
+      const m = STATE.student;
+      if (!m) return;
+      const sel = document.getElementById('practiceAssignmentSelect');
+      const assignmentId = sel ? sel.value : '';
+      const opt = sel && sel.options[sel.selectedIndex];
+      const buoi = opt ? Number(opt.dataset.buoi || 1) : 1;
+      const note = (document.getElementById('practiceStudentNote').value || '').trim();
+      const fbEl = document.getElementById('practiceSubmitFeedback');
+      const btn = document.getElementById('btnSubmitPractice');
+
+      if (!assignmentId) {
+        showCenterModal('Chưa chọn bài tập', 'Vui lòng chọn một bài tập thực hành trước khi nộp video.');
+        return;
+      }
+
+      const payload = {
+        action: 'submitPracticeVideo',
+        assignmentId: assignmentId,
+        buoi: buoi,
+        code: m.code,
+        fullName: m.fullName,
+        note: note
+      };
+
+      if (STATE.submitVideoMode === 'record') {
+        if (!STATE.recordedVideoBase64) {
+          showCenterModal('Chưa có video ghi hình', 'Vui lòng nhấn "Bắt đầu quay" và "Dừng quay" trước khi nộp bài.');
+          return;
+        }
+        payload.videoBase64 = STATE.recordedVideoBase64;
+        payload.videoMime = STATE.recordedVideoMime || 'video/webm';
+        payload.videoFileName = m.code + '_' + assignmentId + '.webm';
+      } else if (STATE.submitVideoMode === 'file') {
+        if (!STATE.selectedFileBase64) {
+          showCenterModal('Chưa chọn tệp video', 'Vui lòng chọn tệp video (dưới 15MB) từ máy tính hoặc điện thoại.');
+          return;
+        }
+        payload.videoBase64 = STATE.selectedFileBase64;
+        payload.videoMime = STATE.selectedFileMime || 'video/mp4';
+        payload.videoFileName = STATE.selectedFileName || (m.code + '_' + assignmentId + '.mp4');
+      } else {
+        const url = (document.getElementById('practiceVideoUrlInput').value || '').trim();
+        if (!url) {
+          showCenterModal('Thiếu đường dẫn video', 'Vui lòng dán đường dẫn video YouTube, Google Drive hoặc Facebook của bạn.');
+          return;
+        }
+        payload.videoUrl = url;
+      }
+
+      if (!CFG.APPS_SCRIPT_URL) {
+        showCenterModal('Chế độ xem trước', 'Hệ thống cần kết nối máy chủ lớp học để lưu video bài thực hành.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Đang tải video & lưu bài...';
+      fbEl.textContent = 'Đang gửi video bài thực hành cho Cô Phương Chi, vui lòng chờ trong giây lát...';
+      try {
+        const res = await fetch(CFG.APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          document.getElementById('practiceStudentNote').value = '';
+          document.getElementById('practiceVideoUrlInput').value = '';
+          STATE.recordedVideoBase64 = '';
+          STATE.selectedFileBase64 = '';
+          fbEl.textContent = 'Đã nộp bài thực hành thành công!';
+          showCenterModal('Nộp bài thực hành thành công', data.message || 'Video bài tập thực hành của bạn đã được gửi đến Giảng viên để xem và nhận xét.');
+          await refreshStudentPortalData();
+        } else {
+          fbEl.textContent = data.message || 'Không thể nộp bài.';
+          showCenterModal('Chưa thể nộp bài', data.message || 'Vui lòng kiểm tra lại video và thử lại.');
+        }
+      } catch (err) {
+        fbEl.textContent = 'Lỗi kết nối khi gửi video.';
+        showCenterModal('Lỗi kết nối', 'Không thể gửi video lúc này. Nếu video nặng, bạn hãy tải lên YouTube/Drive rồi dán đường dẫn nhé.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Nộp bài thực hành';
+      }
+    }
+
+    function renderMySubmissions() {
+      const subs = STATE.portalData.mySubmissions || [];
+      const container = document.getElementById('mySubmissionsList');
+      const badge = document.getElementById('mySubmissionsCountBadge');
+      if (!container || !badge) return;
+      badge.textContent = subs.length + ' bài nộp';
+
+      if (!subs.length) {
+        container.innerHTML = '<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-500">Bạn chưa nộp video bài tập thực hành nào. Hãy chọn một bài tập ở trên và quay video đầu tiên gửi Cô Phương Chi nhé.</div>';
+        return;
+      }
+
+      container.innerHTML = subs.map((s) => {
+        const isGraded = s.status === 'Đã chấm';
+        const cs = s.criteriaScores || {};
+        const statusBadge = isGraded
+          ? '<span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">Đã chấm • ' + escapeHtml(s.totalScore) + '/100đ (' + escapeHtml(s.rating || 'Đạt') + ')</span>'
+          : '<span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-extrabold">Chờ Giảng viên chấm</span>';
+        const criteriaHtml = isGraded ? `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
+            <div class="p-2 rounded-xl bg-white border border-emerald-100 text-center"><div class="text-[11px] text-slate-500">Khẩu hình</div><div class="text-sm font-black text-[#001F5C]">${escapeHtml(cs.khauHinh ?? '-')}/25</div></div>
+            <div class="p-2 rounded-xl bg-white border border-emerald-100 text-center"><div class="text-[11px] text-slate-500">Hơi thở</div><div class="text-sm font-black text-[#001F5C]">${escapeHtml(cs.hoiTho ?? '-')}/25</div></div>
+            <div class="p-2 rounded-xl bg-white border border-emerald-100 text-center"><div class="text-[11px] text-slate-500">Âm sắc</div><div class="text-sm font-black text-[#001F5C]">${escapeHtml(cs.amSac ?? '-')}/25</div></div>
+            <div class="p-2 rounded-xl bg-white border border-emerald-100 text-center"><div class="text-[11px] text-slate-500">Thần thái</div><div class="text-sm font-black text-[#001F5C]">${escapeHtml(cs.thanThai ?? '-')}/25</div></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm text-slate-800 space-y-1">
+            <div class="font-extrabold text-emerald-800">Nhận xét từ ${escapeHtml(s.gradedBy || 'Cô Phương Chi')} (${escapeHtml(s.gradedAt || '')}):</div>
+            <div class="leading-relaxed whitespace-pre-line">${escapeHtml(s.feedback || 'Giảng viên đã chấm điểm bài thực hành của bạn.')}</div>
+          </div>` : '';
+        return `
+          <div class="rounded-2xl bg-slate-50/70 border border-slate-200 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-black text-[#001F5C]">Buổi ${escapeHtml(s.buoi)} • Mã bài tập: ${escapeHtml(s.assignmentId)} <span class="font-normal text-slate-500">(${escapeHtml(s.submittedAt)})</span></div>
+              ${statusBadge}
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+              <div>${getVideoEmbedHtml(s.videoUrl)}</div>
+              <div class="space-y-2.5">
+                ${s.note ? '<p class="text-xs text-slate-600"><span class="font-bold text-slate-800">Ghi chú của bạn:</span> ' + escapeHtml(s.note) + '</p>' : ''}
+                ${criteriaHtml || '<p class="text-xs text-slate-500">Bài nộp đang trong hàng chờ để Cô Phương Chi xem video và gửi nhận xét chi tiết.</p>'}
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    /* ==================== v2.0: GOOGLE MEET & NHẮN TIN 2 CHIỀU VỚI GIẢNG VIÊN ==================== */
+    function renderConnectSection() {
+      const meet = STATE.portalData.meet || {};
+      const badge = document.getElementById('meetStatusBadge');
+      const noteEl = document.getElementById('meetScheduleNoteText');
+      const joinBtn = document.getElementById('studentMeetJoinBtn');
+      if (joinBtn) joinBtn.href = meet.url || 'https://meet.google.com/';
+      if (noteEl && meet.scheduleNote) noteEl.textContent = meet.scheduleNote;
+      if (badge) {
+        if (meet.isLive) {
+          badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold border border-emerald-300';
+          badge.textContent = 'ĐANG MỞ PHÒNG TRỰC TIẾP';
+        } else {
+          badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#0057B8] text-xs font-extrabold border border-blue-200';
+          badge.textContent = 'Mở theo lịch trao đổi lớp';
+        }
+      }
+    }
+
+    async function loadDirectMessages(scrollToBottom) {
+      if (!STATE.student || !CFG.APPS_SCRIPT_URL) return;
+      try {
+        const res = await fetch(CFG.APPS_SCRIPT_URL + '?action=messages&role=student&studentCode=' + encodeURIComponent(STATE.student.code) + '&_t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.status === 'ok') {
+          if (data.meet) {
+            STATE.portalData.meet = data.meet;
+            renderConnectSection();
+          }
+          STATE.directMessages = data.messages || [];
+          renderDirectMessages(scrollToBottom);
+        }
+      } catch (e) {}
+    }
+
+    function renderDirectMessages(scrollToBottom) {
+      const box = document.getElementById('directChatBox');
+      if (!box) return;
+      const msgs = STATE.directMessages || [];
+      if (!msgs.length) {
+        box.innerHTML = '<p class="text-center text-xs text-slate-400 py-8">Chưa có tin nhắn nào. Hãy gửi lời chào hoặc câu hỏi đầu tiên đến Cô Phương Chi nhé.</p>';
+        return;
+      }
+      box.innerHTML = msgs.map((m) => {
+        const isMe = m.senderRole === 'student';
+        return `
+          <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-[82%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm shadow-sm ${isMe ? 'bg-[#0057B8] text-white' : 'bg-white border border-blue-100 text-slate-800'}">
+              <div class="text-[10px] font-extrabold ${isMe ? 'text-blue-100' : 'text-[#0057B8]'} mb-0.5">${escapeHtml(m.senderName || (isMe ? 'Bạn' : 'Giảng viên'))} • ${escapeHtml(m.time || '')}</div>
+              <div class="leading-relaxed whitespace-pre-line">${escapeHtml(m.content)}</div>
+            </div>
+          </div>`;
+      }).join('');
+      if (scrollToBottom) box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendStudentDirectMessage(ev) {
+      ev.preventDefault();
+      const m = STATE.student;
+      const input = document.getElementById('directChatInput');
+      const btn = document.getElementById('btnSendDirectMsg');
+      const content = (input.value || '').trim();
+      if (!m || !content) return;
+      if (!CFG.APPS_SCRIPT_URL) {
+        showCenterModal('Chế độ xem trước', 'Cần kết nối máy chủ lớp học để gửi tin nhắn trực tiếp.');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Đang gửi...';
+      try {
+        const res = await fetch(CFG.APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'sendDirectMessage',
+            studentCode: m.code,
+            studentName: m.fullName,
+            senderRole: 'student',
+            senderName: m.fullName,
+            content: content
+          })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          input.value = '';
+          if (data.messageObj) {
+            STATE.directMessages.push(data.messageObj);
+            renderDirectMessages(true);
+          } else {
+            await loadDirectMessages(true);
+          }
+        } else {
+          showCenterModal('Chưa thể gửi tin nhắn', data.message || 'Vui lòng thử lại.');
+        }
+      } catch (e) {
+        showCenterModal('Lỗi kết nối', 'Không thể gửi tin nhắn lúc này.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Gửi tin nhắn';
+      }
+    }
+
+    function startDirectChatPolling() {
+      stopDirectChatPolling();
+      STATE.chatPollInt = setInterval(() => loadDirectMessages(false), 8000);
+    }
+
+    function stopDirectChatPolling() {
+      if (STATE.chatPollInt) {
+        clearInterval(STATE.chatPollInt);
+        STATE.chatPollInt = null;
+      }
+    }
+
   </script>
 </body>
 </html>
