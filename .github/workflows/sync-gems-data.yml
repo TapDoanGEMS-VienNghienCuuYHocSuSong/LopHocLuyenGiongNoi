@@ -1,0 +1,35 @@
+name: Sync GEMS Luyen Giong Noi Snapshot
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest publicData from Apps Script
+        env:
+          APPS_SCRIPT_URL: ${{ secrets.APPS_SCRIPT_URL }}
+        run: |
+          if [ -z "$APPS_SCRIPT_URL" ]; then
+            echo "APPS_SCRIPT_URL secret is not set. Skipping sync."
+            exit 0
+          fi
+          curl -fsSL "${APPS_SCRIPT_URL}?action=publicData&_t=$(date +%s)" -o data/public_snapshot.tmp.json
+          python3 -c "import json; d=json.load(open('data/public_snapshot.tmp.json', encoding='utf-8')); assert isinstance(d, dict)"
+          mv data/public_snapshot.tmp.json data/public_snapshot.json
+
+      - name: Commit updated snapshot if changed
+        run: |
+          git config user.name "GEMS Auto-Sync Bot"
+          git config user.email "actions@github.com"
+          git add data/public_snapshot.json
+          git diff --staged --quiet || (git commit -m "chore: auto-sync public snapshot" && git push)
