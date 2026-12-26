@@ -1,0 +1,132 @@
+{
+  "status": "ok",
+  "programCode": "LGN2027",
+  "programName": "LỚP HỌC LUYỆN GIỌNG NÓI",
+  "lecturerName": "Cô Phương Chi",
+  "zaloGroupUrl": "https://zalo.me/yhocsusong0972972817",
+  "totalRegistered": 0,
+  "playlist": {
+    "url": "https://www.youtube.com/playlist?list=PLY4_mb1r5_sg",
+    "id": "PLY4_mb1r5_sg",
+    "embedUrl": "https://www.youtube.com/embed/videoseries?list=PLY4_mb1r5_sg",
+    "lastSynced": "26/12/2026"
+  },
+  "lessons": [
+    {
+      "buoi": 1,
+      "ngay": "26/12/2026",
+      "tieuDe": "Tác động gián tiếp của MC, Trợ giảng & Kỹ thuật mở khẩu hình – Giọng nói hoa cương",
+      "tomTat": "Phân tích cơ sở khoa học về tần số giọng trầm (80–150 Hz tăng 27% Oxytocin), giọng trung (tần số vàng tăng 35% ghi nhớ), cơ chế nơ-ron gương, chăm sóc thanh quản, thức uống an toàn cho giọng nói và thực hành đọc bài thơ Tiếng Việt (Lưu Quang Vũ).",
+      "youtubeUrl": "https://www.youtube.com/watch?v=yi9oJmovi88",
+      "taiLieuUrl": "https://docs.google.com/document/d/14IbaFSvnWA8vdy7kbBNN8f5ttlzPGGMhRZVGDzllzLo/edit"
+    }
+  ],
+  "resources": [
+    {
+      "id": "TL01",
+      "buoi": "Buổi 1",
+      "loai": "Biên bản & Giáo trình",
+      "tieuDe": "Tài liệu Buổi 1: Tác động gián tiếp của MC, Trợ giảng & Thực hành bài thơ Tiếng Việt",
+      "moTa": "Toàn văn nội dung hướng dẫn mở khẩu hình, điều tiết hơi thở, chăm sóc thanh quản và chỉnh từng câu bài thơ Tiếng Việt (Lưu Quang Vũ).",
+      "link": "https://docs.google.com/document/d/14IbaFSvnWA8vdy7kbBNN8f5ttlzPGGMhRZVGDzllzLo/edit",
+      "nguon": "Cô Phương Chi – Viện LIMES"
+    },
+    {
+      "id": "TL02",
+      "buoi": "Chung",
+      "loai": "Danh sách phát Video",
+      "tieuDe": "Kho Video Xem Lại Chính Thức – Lớp Học Luyện Giọng Nói",
+      "moTa": "Danh sách phát YouTube tổng hợp toàn bộ các buổi học Luyện Giọng Nói được tự động cập nhật liên tục.",
+      "link": "https://www.youtube.com/playlist?list=PLY4_mb1r5_sg",
+      "nguon": "Tập đoàn GEMS – Viện LIMES"
+    }
+  ],
+  "quizzes": [
+    {
+      "buoi": 1,
+      "cauHoi": "Theo nội dung buổi học, giọng nói ở tần số trầm (80–150 Hz) giúp gia tăng hormone hạnh phúc nào giúp kết nối cảm xúc tích cực?",
+      "A": "Adrenaline",
+      "B": "Oxytocin (tăng tới 27%)",
+      "C": "Cortisol",
+      "D": "Melatonin",
+      "dapAn": "B",
+      "giaiThich": "Giọng trầm 80–150 Hz kích thích tiết Oxytocin giúp kết nối cảm xúc tích cực tăng tới 27%."
+    },
+    {
+      "buoi": 1,
+      "cauHoi": "Đâu là thức uống an toàn và tốt nhất cho dây thanh quản trước khi nói hoặc dẫn chương trình?",
+      "A": "Cà phê đặc",
+      "B": "Nước đá lạnh",
+      "C": "Sữa và đồ ngọt béo",
+      "D": "Nước lọc ấm",
+      "dapAn": "D",
+      "giaiThich": "Nước lọc ấm giữ ẩm thanh quản tốt nhất; cà phê gây mất nước, nước đá làm co thắt mạch máu cổ họng, còn sữa và đồ ngọt béo dễ tạo đờm."
+    },
+    {
+      "buoi": 1,
+      "cauHoi": "Khi gặp tình huống bất như ý dễ khiến giọng cao chói và nói vội, bước đầu tiên quan trọng nhất để chế tác ái ngữ là gì?",
+      "A": "Nói thật to để át đi",
+      "B": "Ngưng lại, hít thở sâu và nở nụ cười",
+      "C": "Dùng mic trợ giảng âm lượng tối đa",
+      "D": "Nói thật nhanh cho xong",
+      "dapAn": "B",
+      "giaiThich": "Ngưng lại, hít một hơi thật sâu và nở nụ cười giúp khóa phản ứng bản năng và giữ giọng nói ấm áp, điềm tĩnh."
+    }
+  ],
+  "exam": [
+    {
+      "id": "Q1",
+      "cauHoi": "Giọng trung được ví như tần số vàng giúp tăng khả năng ghi nhớ thông tin lên bao nhiêu phần trăm theo nghiên cứu được chia sẻ?",
+      "A": "10%",
+      "B": "20%",
+      "C": "35%",
+      "D": "80%",
+      "dapAn": "C"
+    },
+    {
+      "id": "Q2",
+      "cauHoi": "Vì sao khi nói chuyện ta nên mở khẩu hình rộng kết hợp đẩy cột hơi từ cơ hoành thay vì gào bằng cổ họng?",
+      "A": "Giúp giọng vang, tròn, ấm và bảo vệ dây thanh quản không bị nề, xơ",
+      "B": "Để nói nhanh hơn",
+      "C": "Để giữ âm thanh ở trong cổ",
+      "D": "Để không cần lấy hơi",
+      "dapAn": "A"
+    },
+    {
+      "id": "Q3",
+      "cauHoi": "Khi giao tiếp hoặc đọc bài trước nhóm đông, nguyên tắc di chuyển ánh mắt theo 3 vùng (trái – giữa – phải) nên dừng lại ở mỗi vùng khoảng bao lâu?",
+      "A": "0,5 giây",
+      "B": "3 đến 5 giây",
+      "C": "30 giây",
+      "D": "Không cần di chuyển mắt",
+      "dapAn": "B"
+    },
+    {
+      "id": "Q4",
+      "cauHoi": "Tác phẩm thơ nào được cô Phương Chi hướng dẫn học viên thực hành nhấn nhá, ngắt nhịp và mở khẩu hình cười trong Buổi 1?",
+      "A": "Truyện Kiều",
+      "B": "Tiếng Việt (Lưu Quang Vũ)",
+      "C": "Đất Nước",
+      "D": "Tây Tiến",
+      "dapAn": "B"
+    }
+  ],
+  "faqs": [
+    {
+      "keywords": "video,xem lại,playlist,youtube,bài giảng",
+      "answer": "Để xem lại toàn bộ video bài giảng Lớp Học Luyện Giọng Nói được tự động cập nhật từ Danh sách phát YouTube, anh/chị vui lòng nhấn Đăng nhập Cổng Học viên bằng Mã học viên (hoặc Mã Đại sứ/Sứ giả) + Số điện thoại + Họ và tên."
+    },
+    {
+      "keywords": "nước,uống,cà phê,sữa,đờm,khàn,thanh quản",
+      "answer": "Thức uống tốt nhất cho giọng nói là nước lọc ấm. Nên hạn chế cà phê (gây mất nước làm khô dây thanh), nước đá lạnh (co thắt cơ họng đột ngột) và sữa/đồ ngọt béo (dễ tạo đờm bám dây thanh) trước khi nói."
+    },
+    {
+      "keywords": "khẩu hình,cười,hơi thở,cơ hoành,giọng trầm,tần số",
+      "answer": "Nguyên tắc cốt lõi là mở khẩu hình linh hoạt kèm nụ cười tươi, đẩy cột hơi từ cơ hoành thay vì ép giọng ở cổ họng. Giọng trầm (80–150 Hz) giúp tăng kết nối cảm xúc, còn giọng trung là tần số vàng giúp tăng khả năng ghi nhớ."
+    },
+    {
+      "keywords": "zalo,nhóm,hỗ trợ,đăng ký",
+      "answer": "Sau khi hoàn tất đăng ký, anh/chị nhấn nút Tham gia nhóm Zalo lớp ngay trên thông báo xác nhận để nhận lịch học và hướng dẫn thực hành hằng ngày cùng lớp."
+    }
+  ]
+}

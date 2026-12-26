@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cổng Giảng Viên – Lớp Học Luyện Giọng Nói | GEMS – LIMES</title>
+  <link rel="icon" type="image/png" href="./assets/logo_gems_goc.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./config.js"></script>
+  <style>
+    :root {
+      --ocean-deep: #001F5C;
+      --ocean-mid: #0057B8;
+      --ocean-bright: #0098EB;
+      --gold-main: #D4AF37;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #F0F7FF 0%, #FFFFFF 45%, #EAF4FF 100%);
+      color: #0F2342;
+      min-height: 100vh;
+    }
+    .btn-3d-ocean {
+      background: linear-gradient(180deg, #0088E8 0%, #0057B8 55%, #003B8E 100%);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 999px;
+      box-shadow: 0 5px 0 #00235C, 0 10px 20px rgba(0, 87, 184, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-3d-ocean:hover { transform: translateY(-1px); box-shadow: 0 6px 0 #00235C, 0 14px 24px rgba(0, 87, 184, 0.34); }
+    .btn-3d-ocean:active { transform: translateY(3px); box-shadow: 0 2px 0 #00235C; }
+    .btn-gold {
+      background: linear-gradient(180deg, #F5DC89 0%, #D4AF37 65%, #A67C1E 100%);
+      color: #001F5C;
+      font-weight: 800;
+      border-radius: 999px;
+      box-shadow: 0 4px 0 #7B5A12, 0 8px 18px rgba(212, 175, 55, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .btn-gold:hover { transform: translateY(-1px); }
+    .card-panel {
+      background: #fff;
+      border: 1px solid rgba(0, 87, 184, 0.14);
+      border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(0, 31, 92, 0.08);
+    }
+  </style>
+</head>
+<body class="pb-16">
+  <!-- Header 3 cột chuẩn GEMS – LIMES -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-blue-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 grid grid-cols-3 items-center gap-2">
+      <a href="./index.html" class="flex items-center gap-2.5">
+        <img src="./assets/logo_gems_goc.png" alt="Logo Tập đoàn GEMS" class="w-10 h-10 md:w-12 md:h-12 object-contain rounded-full">
+        <span class="hidden sm:inline text-xs md:text-sm font-extrabold text-[#001F5C] leading-tight">Tập đoàn GEMS</span>
+      </a>
+      <div class="text-center">
+        <h1 class="text-sm sm:text-lg md:text-xl font-black tracking-tight text-[#0057B8]" style="text-wrap:balance;">CỔNG GIẢNG VIÊN</h1>
+        <p class="text-[11px] sm:text-xs font-semibold text-slate-600">Lớp Học Luyện Giọng Nói</p>
+      </div>
+      <a href="https://gemshealth.com.vn/" target="_blank" rel="noopener" class="flex items-center justify-end gap-2.5">
+        <span class="hidden sm:inline text-xs md:text-sm font-extrabold text-[#001F5C] text-right leading-tight">Viện Nghiên Cứu<br>Y Học Sự Sống</span>
+        <img src="./assets/logo_vien_limes_goc.png" alt="Logo Viện LIMES" class="w-10 h-10 md:w-12 md:h-12 object-contain rounded-full">
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-8 space-y-8">
+    <!-- Khung đăng nhập Giảng viên -->
+    <section id="loginSection" class="max-w-md mx-auto card-panel p-7">
+      <div class="text-center mb-6">
+        <span class="inline-block px-4 py-1 rounded-full bg-blue-50 text-[#0057B8] text-xs font-extrabold uppercase tracking-wider mb-2">Khu vực quản trị đào tạo</span>
+        <h2 class="text-2xl font-black text-[#001F5C]">Đăng Nhập Giảng Viên</h2>
+        <p class="text-sm text-slate-600 mt-1">Đồng bộ Danh sách phát YouTube, tải lên bài giảng và gửi thư chăm sóc học viên.</p>
+      </div>
+      <form id="lecturerLoginForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Tài khoản Giảng viên</label>
+          <input id="lecUser" type="text" required placeholder="Nhập tài khoản" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0098EB]">
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">Mật khẩu</label>
+          <input id="lecPass" type="password" required placeholder="Nhập mật khẩu" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0098EB]">
+        </div>
+        <button type="submit" class="w-full py-3.5 btn-3d-ocean text-sm uppercase tracking-wide">Đăng nhập Cổng Giảng viên</button>
+      </form>
+      <div class="text-center mt-5">
+        <a href="./index.html" class="text-xs font-bold text-[#0057B8] hover:underline">Quay về trang chủ Lớp Học Luyện Giọng Nói</a>
+      </div>
+    </section>
+
+    <!-- Không gian làm việc của Giảng viên -->
+    <section id="dashboardSection" class="hidden space-y-7">
+      <div class="card-panel p-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-gradient-to-r from-[#001F5C] via-[#00449E] to-[#0077D4] text-white">
+        <div class="text-center sm:text-left">
+          <p class="text-xs uppercase tracking-widest text-amber-200 font-bold">Chào mừng Giảng viên</p>
+          <h2 id="lecWelcomeName" class="text-2xl font-black mt-0.5">Cô Phương Chi</h2>
+          <p class="text-sm text-blue-100 mt-1">Tổng học viên: <strong id="statTotalMembers">0</strong> | Cần gửi thư nhắc học: <strong id="statBusyCount">0</strong></p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="./index.html" class="px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm font-bold">Xem trang học viên</a>
+          <button id="btnLogout" class="px-5 py-2.5 rounded-full bg-white text-[#001F5C] text-sm font-extrabold hover:bg-blue-50">Đăng xuất</button>
+        </div>
+      </div>
+
+      <!-- Khối 1: Tự động đồng bộ Video từ Danh sách phát YouTube -->
+      <div class="card-panel p-6 space-y-4">
+        <div class="text-center">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-extrabold border border-amber-200">Tự động hóa Kho Video</span>
+          <h3 class="text-xl font-black text-[#001F5C] mt-2">Đồng Bộ Video Từ Danh Sách Phát YouTube</h3>
+          <p class="text-sm text-slate-600 mt-1 max-w-2xl mx-auto">Dán đường dẫn Danh sách phát YouTube của lớp học. Hệ thống sẽ tự động lấy toàn bộ video mới và hiển thị ngay trong tài khoản học viên đã đăng nhập mà không tạo trùng lặp.</p>
+        </div>
+        <div class="flex flex-col md:flex-row gap-3 items-stretch">
+          <input id="ytPlaylistInput" type="url" placeholder="https://www.youtube.com/playlist?list=PL..." class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0098EB]">
+          <button id="btnSyncYoutube" type="button" class="px-7 py-3 btn-3d-ocean text-sm whitespace-nowrap">Lưu link và Đồng bộ Video ngay</button>
+        </div>
+        <p id="ytSyncMeta" class="text-xs text-slate-500 text-center">Mọi video mới thêm vào Danh sách phát YouTube sẽ tự động đồng bộ định kỳ và khi nhấn nút trên.</p>
+      </div>
+
+      <!-- Khối 2: Tải file mẫu CSV & Tải lên đồng bộ -->
+      <div class="card-panel p-6 space-y-5">
+        <div class="text-center">
+          <h3 class="text-xl font-black text-[#001F5C]">Cập Nhật Tài Liệu, Ôn Tập Và Đề Thi Bằng File CSV</h3>
+          <p class="text-sm text-slate-600 mt-1">Tải file mẫu chuẩn tiếng Việt (UTF-8 BOM), chỉnh sửa trên Excel rồi tải lên để cập nhật tức thì.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100 text-center space-y-3">
+            <h4 class="font-extrabold text-[#001F5C]">1. Video &amp; Tài liệu buổi học</h4>
+            <p class="text-xs text-slate-600">Quản lý buổi học, link YouTube và link giáo trình PDF/Docs.</p>
+            <button type="button" onclick="downloadCsvTemplate('lessons')" class="w-full py-2.5 rounded-full bg-white border border-blue-200 text-[#0057B8] text-xs font-extrabold hover:bg-blue-50">Tải file mẫu Buổi học</button>
+          </div>
+          <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100 text-center space-y-3">
+            <h4 class="font-extrabold text-[#001F5C]">2. Câu hỏi Ôn tập từng buổi</h4>
+            <p class="text-xs text-slate-600">Trắc nghiệm ôn bài sau mỗi buổi kèm giải thích đáp án.</p>
+            <button type="button" onclick="downloadCsvTemplate('quizzes')" class="w-full py-2.5 rounded-full bg-white border border-blue-200 text-[#0057B8] text-xs font-extrabold hover:bg-blue-50">Tải file mẫu Ôn tập</button>
+          </div>
+          <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100 text-center space-y-3">
+            <h4 class="font-extrabold text-[#001F5C]">3. Đề thi Cuối khóa</h4>
+            <p class="text-xs text-slate-600">Ngân hàng câu hỏi thi cuối khóa chấm điểm tự động.</p>
+            <button type="button" onclick="downloadCsvTemplate('exam')" class="w-full py-2.5 rounded-full bg-white border border-blue-200 text-[#0057B8] text-xs font-extrabold hover:bg-blue-50">Tải file mẫu Đề thi</button>
+          </div>
+        </div>
+        <div class="p-5 rounded-2xl border-2 border-dashed border-blue-200 bg-slate-50/60 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Chọn loại dữ liệu tải lên</label>
+              <select id="uploadType" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold">
+                <option value="lessons">Danh sách Buổi học &amp; Video YouTube</option>
+                <option value="quizzes">Câu hỏi Ôn tập từng buổi</option>
+                <option value="exam">Đề thi Cuối khóa</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Chọn file .CSV đã điền</label>
+              <input id="csvFileInput" type="file" accept=".csv,text/csv" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+            </div>
+          </div>
+          <div class="text-center">
+            <button id="btnUploadCsv" type="button" class="px-8 py-3 btn-3d-ocean text-sm">Tải lên và Cập nhật ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khối 3: Thư nhắc nhở học viên bận rộn -->
+      <div class="card-panel p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-center sm:text-left">
+            <h3 class="text-xl font-black text-[#001F5C]">Chăm Sóc Học Viên Bận Rộn</h3>
+            <p class="text-sm text-slate-600">Không để học viên nào bị bỏ lại phía sau – gửi thư động viên ấm áp qua Email.</p>
+          </div>
+          <button id="btnBulkRemind" type="button" class="px-6 py-2.5 btn-gold text-xs uppercase tracking-wide">Gửi thư nhắc tất cả học viên bận rộn</button>
+        </div>
+        <div id="busyListWrap" class="divide-y divide-slate-100 max-h-96 overflow-y-auto"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Popup trung tâm chuẩn GEMS -->
+  <div id="centerModal" class="hidden fixed inset-0 z-[160] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-blue-100 text-center space-y-4">
+      <div id="modalBadge" class="inline-block px-3.5 py-1 rounded-full bg-blue-50 text-[#0057B8] text-xs font-extrabold">Thông báo</div>
+      <h3 id="modalTitle" class="text-xl font-black text-[#001F5C]"></h3>
+      <p id="modalBody" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+      <button type="button" onclick="closeModal()" class="px-8 py-2.5 btn-3d-ocean text-sm">Đóng</button>
+    </div>
+  </div>
+
+  <script>
+    const CFG = window.GEMS_CONFIG || {};
+    let LEC_SESSION = null;
+    let BUSY_MEMBERS = [];
+
+    function showModal(title, body, badge = 'Thông báo') {
+      document.getElementById('modalBadge').textContent = badge;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      document.getElementById('centerModal').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('centerModal').classList.add('hidden');
+    }
+
+    async function postApi(payload) {
+      if (!CFG.APPS_SCRIPT_URL) {
+        return { status: 'error', message: 'Chưa cấu hình đường dẫn máy chủ trong tệp cấu hình. Vui lòng triển khai máy chủ trước khi thao tác.' };
+      }
+      const res = await fetch(CFG.APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    document.getElementById('lecturerLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('lecUser').value.trim();
+      const password = document.getElementById('lecPass').value.trim();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = 'Đang xác thực...';
+      try {
+        const res = await postApi({ action: 'lecturerLogin', username, password });
+        if (res.status === 'success') {
+          LEC_SESSION = { username, password, name: res.lecturerName || CFG.LECTURER_NAME || 'Cô Phương Chi' };
+          BUSY_MEMBERS = res.busyMembers || [];
+          document.getElementById('lecWelcomeName').textContent = LEC_SESSION.name;
+          document.getElementById('statTotalMembers').textContent = res.totalMembers || 0;
+          document.getElementById('statBusyCount').textContent = BUSY_MEMBERS.length;
+          document.getElementById('ytPlaylistInput').value = CFG.DEFAULT_YOUTUBE_PLAYLIST || '';
+          renderBusyList();
+          document.getElementById('loginSection').classList.add('hidden');
+          document.getElementById('dashboardSection').classList.remove('hidden');
+          showModal('Đăng nhập thành công', 'Chào mừng ' + LEC_SESSION.name + ' đến với Cổng Giảng Viên Lớp Học Luyện Giọng Nói.', 'Xác thực thành công');
+        } else {
+          showModal('Đăng nhập chưa thành công', res.message || 'Tài khoản hoặc mật khẩu chưa chính xác.', 'Lưu ý');
+        }
+      } catch (err) {
+        showModal('Không thể kết nối', 'Vui lòng kiểm tra kết nối mạng và thử lại.', 'Lỗi kết nối');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Đăng nhập Cổng Giảng viên';
+      }
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      LEC_SESSION = null;
+      document.getElementById('dashboardSection').classList.add('hidden');
+      document.getElementById('loginSection').classList.remove('hidden');
+      showModal('Đã đăng xuất', 'Phiên làm việc của Giảng viên đã được đóng an toàn.', 'Thông báo');
+    });
+
+    document.getElementById('btnSyncYoutube').addEventListener('click', async () => {
+      if (!LEC_SESSION) return;
+      const playlistUrl = document.getElementById('ytPlaylistInput').value.trim();
+      if (!playlistUrl) {
+        showModal('Thiếu đường dẫn', 'Vui lòng nhập đường dẫn Danh sách phát YouTube trước khi đồng bộ.', 'Lưu ý');
+        return;
+      }
+      const btn = document.getElementById('btnSyncYoutube');
+      btn.disabled = true; btn.textContent = 'Đang đồng bộ YouTube...';
+      try {
+        const res = await postApi({
+          action: 'syncYoutubePlaylist',
+          username: LEC_SESSION.username,
+          password: LEC_SESSION.password,
+          playlistUrl
+        });
+        if (res.lastSynced) {
+          document.getElementById('ytSyncMeta').textContent = 'Đồng bộ gần nhất: ' + res.lastSynced + ' | Tổng số buổi hiện có: ' + (res.totalLessons || 0);
+        }
+        showModal(
+          res.status === 'success' ? 'Đồng bộ YouTube thành công' : 'Kết quả đồng bộ YouTube',
+          res.message || 'Đã hoàn tất kiểm tra Danh sách phát.',
+          res.status === 'success' ? 'Hoàn tất' : 'Lưu ý'
+        );
+      } catch (err) {
+        showModal('Lỗi đồng bộ', 'Không thể kết nối máy chủ để đồng bộ Danh sách phát YouTube.', 'Lỗi');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Lưu link và Đồng bộ Video ngay';
+      }
+    });
+
+    function downloadCsvTemplate(type) {
+      let csv = '';
+      let filename = 'Mau_LuyenGiongNoi.csv';
+      if (type === 'lessons') {
+        filename = 'Mau_BuoiHoc_Video_LuyenGiongNoi.csv';
+        csv = 'Buoi,Ngay,Tieu_De,Tom_Tat,Link_YouTube,Link_TaiLieu\n' +
+          '1,26/12/2026,"Tác động gián tiếp của MC, Trợ giảng & Kỹ thuật mở khẩu hình","Hướng dẫn mở khẩu hình, điều tiết hơi thở và thực hành bài thơ Tiếng Việt.","https://www.youtube.com/watch?v=yi9oJmovi88",""\n';
+      } else if (type === 'quizzes') {
+        filename = 'Mau_OnTap_LuyenGiongNoi.csv';
+        csv = 'Buoi,Cau_Hoi,Dap_An_A,Dap_An_B,Dap_An_C,Dap_An_D,Dap_An_Dung,Giai_Thich\n' +
+          '1,"Đâu là thức uống an toàn và tốt nhất cho dây thanh quản?","Cà phê đặc","Nước đá lạnh","Sữa đặc","Nước lọc ấm","D","Nước lọc ấm giữ ẩm thanh quản tốt nhất và không tạo đờm."\n';
+      } else {
+        filename = 'Mau_DeThi_CuoiKhoa_LuyenGiongNoi.csv';
+        csv = 'Ma_Cau,Cau_Hoi,Dap_An_A,Dap_An_B,Dap_An_C,Dap_An_D,Dap_An_Dung\n' +
+          'Q1,"Giọng trung giúp tăng khả năng ghi nhớ thông tin lên bao nhiêu phần trăm?","10%","20%","35%","80%","C"\n';
+      }
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+      showModal('Đã tải file mẫu', 'File ' + filename + ' đã sẵn sàng (chuẩn tiếng Việt UTF-8 BOM để mở trên Excel không bị lỗi font).', 'Tải xuống');
+    }
+
+    function parseCsvText(text) {
+      const rows = [];
+      let row = [], cell = '', inQuotes = false;
+      const clean = text.replace(/^\uFEFF/, '');
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i], next = clean[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cell += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else cell += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ',') { row.push(cell.trim()); cell = ''; }
+          else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && next === '\n') i++;
+            row.push(cell.trim());
+            if (row.some(Boolean)) rows.push(row);
+            row = []; cell = '';
+          } else cell += ch;
+        }
+      }
+      if (cell.length || row.length) {
+        row.push(cell.trim());
+        if (row.some(Boolean)) rows.push(row);
+      }
+      return rows;
+    }
+
+    document.getElementById('btnUploadCsv').addEventListener('click', async () => {
+      if (!LEC_SESSION) return;
+      const file = document.getElementById('csvFileInput').files[0];
+      if (!file) {
+        showModal('Chưa chọn tệp', 'Vui lòng chọn tệp .CSV cần tải lên.', 'Lưu ý');
+        return;
+      }
+      const uploadType = document.getElementById('uploadType').value;
+      const text = await file.text();
+      const rows = parseCsvText(text);
+      if (rows.length < 2) {
+        showModal('Tệp chưa có dữ liệu', 'Tệp CSV cần có ít nhất 1 dòng tiêu đề và 1 dòng nội dung.', 'Lưu ý');
+        return;
+      }
+      const btn = document.getElementById('btnUploadCsv');
+      btn.disabled = true; btn.textContent = 'Đang cập nhật dữ liệu...';
+      try {
+        const res = await postApi({
+          action: 'lecturerUpload',
+          username: LEC_SESSION.username,
+          password: LEC_SESSION.password,
+          uploadType,
+          rows: rows.slice(1)
+        });
+        showModal(
+          res.status === 'success' ? 'Cập nhật thành công' : 'Không thể cập nhật',
+          res.message || 'Đã đồng bộ dữ liệu mới lên hệ thống.',
+          res.status === 'success' ? 'Hoàn tất' : 'Lưu ý'
+        );
+      } catch (err) {
+        showModal('Lỗi tải lên', 'Vui lòng thử lại sau giây lát.', 'Lỗi');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Tải lên và Cập nhật ngay';
+      }
+    });
+
+    function renderBusyList() {
+      const wrap = document.getElementById('busyListWrap');
+      if (!BUSY_MEMBERS.length) {
+        wrap.innerHTML = '<p class="text-center text-sm text-emerald-700 font-semibold py-6">Tuyệt vời! Hiện không có học viên nào bị chậm tiến độ.</p>';
+        return;
+      }
+      wrap.innerHTML = BUSY_MEMBERS.map((m) => `
+        <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="font-extrabold text-[#001F5C] text-sm">${escapeHtml(m.fullName)} <span class="text-xs font-semibold text-slate-500">(${escapeHtml(m.code)})</span></p>
+            <p class="text-xs text-slate-600">Ôn tập: ${m.quizCount || 0} buổi | Điểm thi: ${m.bestExam || 0}%</p>
+          </div>
+          <button type="button" onclick="sendSingleReminder('${escapeHtml(m.code)}')" class="px-4 py-2 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold hover:bg-amber-200">Gửi thư nhắc học</button>
+        </div>
+      `).join('');
+    }
+
+    async function sendSingleReminder(targetCode) {
+      if (!LEC_SESSION) return;
+      const res = await postApi({
+        action: 'sendReminder',
+        mode: 'single',
+        targetCode,
+        senderName: LEC_SESSION.name
+      });
+      showModal('Gửi thư nhắc nhở', res.message || 'Đã gửi thư động viên học tập đến học viên.', 'Thông báo');
+    }
+
+    document.getElementById('btnBulkRemind').addEventListener('click', async () => {
+      if (!LEC_SESSION) return;
+      const res = await postApi({
+        action: 'sendReminder',
+        mode: 'bulk',
+        senderName: LEC_SESSION.name
+      });
+      showModal('Gửi thư đồng loạt', res.message || 'Đã hoàn tất gửi thư nhắc nhở học viên bận rộn.', 'Hoàn tất');
+    });
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+  </script>
+</body>
+</html>
