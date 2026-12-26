@@ -1,8 +1,8 @@
 window.GEMS_CONFIG = {
   // 1. Dán URL Web App Google Apps Script sau khi triển khai Backend_LuyenGiongNoi_v2.0.gs
-  APPS_SCRIPT_URL: '',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycby0DZ9lP6QU4IJ-ItXxfXdw3BK2fqzgfxumUCrX2bmxx-UI3tqoLiWyf5ajAbb8b8c/exec',
   // 2. Dán URL Cloud Run (gems-lgn-autosync) để tự động sinh bài tập thực hành từ video YouTube mới
-  CLOUD_RUN_SYNC_URL: 'https://script.google.com/macros/s/AKfycby0DZ9lP6QU4IJ-ItXxfXdw3BK2fqzgfxumUCrX2bmxx-UI3tqoLiWyf5ajAbb8b8c/exec',
+  CLOUD_RUN_SYNC_URL: 'https://gems-lgn-autosync-112829855860.asia-southeast1.run.app',
   PROGRAM_CODE: 'LGN2027',
   PROGRAM_NAME: 'LỚP HỌC LUYỆN GIỌNG NÓI',
   PROGRAM_SUBTITLE: 'Nói trong hay biết – Nâng tầm người Việt',
